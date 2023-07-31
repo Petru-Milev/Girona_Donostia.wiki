@@ -1,0 +1,54 @@
+Input file is very much similar to Gaussian input file, the only difference is the addition of the needed keywords and blocks with information to be read by Python. 
+
+<details>
+<summary> Example of Gaussian Input File </summary>
+
+``` 
+keywords: gen_e_field_direction(1 90 45 -0.0005 0.0005 11 spherical linear) new_kw update_old_chk(zero) basis_set(origin) change_kw(grid1, delete) read_geom()
+
+***kw_basis_set***
+Li C N 0
+STO-3G
+****
+***kw_basis_set***
+
+***kw_e_field_calc***
+#M062X
+new_kw1
+new_kw2
+geom=check
+***kw_e_field_calc***
+
+***start_gaussian_file***
+%nproc=2
+%mem=12Gb
+%Oldchk=hf_M062X_Z+0.chk
+%chk=hf_M062X_Z-1.chk
+#P M062X
+keyword_line 1
+keyword_line 2
+...
+keyword_line n
+
+Performing M062X calculation and saving the results
+F=Z-1.dF
+dF=0.001au
+
+0 1
+@/Users/user/Documents/geometry_test.txt
+```
+</details>
+
+After the "***start_gaussian_file***" line, the structure is identical to the gaussian File 
+
+# Keywords 
+
+In the following table is a general description of the keywords. A detailed description will be given after the table
+
+
+|Keyword Name | Options | General <br> Description |
+|-------------|--------|-------------|
+|gen_e_field_direction| c1, c2, c3, start, finish, step <br> type_coordinates, type_space | __Use of all parameters is mandatory__ <br> __c1__, __c2__, __c3__ - Coordinates of the direction <br> __start__, __finish__, __step__ - Characteristics of the interval where field will be varied <br> __type_coordinates__ - Type in which coordinate system c1, c2, c3 are given <br> Possible options _cartesian_, _spherical_, _cylindrical_ <br> __type_space__ - Type in which the space is provided <br> Possible options are _linear_, _step_, _log_|
+|new_kw| None | This will tell the the program to look for new keywords, in case when some methods require change of keywords for some files. (Ex. gen_e_field_direction) <br> For each method the needed keywords will be in the separate block (see detailed description).| 
+|update_old_chk| n-1, zero, *file_name* | This keyword will update the checkpoints in all created files. <br> __n-1__ - Files will be referencing the file which has the previous values of  electric field. For example, value (-5, 0, 0) will be referencing (-4, 0, 0), which will be referencing (-3, 0, 0) and so on until it reaches (0, 0, 0) value. oldchk file for the file without electric field will not be updated. <br> __zero__ - All files will be referencing file with (0,0,0) electric field| __*file_name*__ - This option will use as a reference the file indicated in the options. Whole name of the file as you wish to use it in Gaussian needs to be used. <br> This is for the cases when a certain file is to be referenced, or when some of previous methods give error. | 
+|basis_set| origin, all, *file_name* | This keyword will introduce the desired basis set in the input files. It will automatically add "/gen" to the first line of keywords if this option has not been specified by the user. <br> __origin__ - This keyword will add basis set only to file with (0, 0, 0) electric field. <br> __all__ - This keyword will add basis set to all files <br> __*file_name*__ - This keyword will add basis set to the file whose name is specified. The full name of the file needs to be specified. This is for the case when we add basis set for a certain file, or when previous options give an error.| 
