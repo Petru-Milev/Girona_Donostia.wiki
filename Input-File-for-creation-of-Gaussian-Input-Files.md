@@ -1,7 +1,7 @@
 Input file is very much similar to Gaussian input file, the only difference is the addition of the needed keywords and blocks with information to be read by Python. 
 
 <details>
-<summary> <b> Example of Gaussian Input File </b> </summary>
+<summary><b>Example of Gaussian Input File</b></summary>
 
 ``` 
 keywords: gen_e_field_direction(1, 90, 45, -0.0005, 0.0005, 11, spherical, linear) new_kw update_old_chk(zero) basis_set(origin) change_kw(grid1, delete) read_geom()
