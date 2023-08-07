@@ -1,5 +1,5 @@
 # General Information 
-This section will explain how to calculated numerical derivatives from a folder with fchk files or from a a file with data presented in .csv extension.
+This section will explain how use this package to calculate numerical derivatives from a folder with fchk files or from a a file with data presented in .csv extension.
 
 # Running the file
 
@@ -48,6 +48,117 @@ path_to_save=/Users/petru/Documents/Files/test.csv
 
 </details>
 
+# Structure of the file 
+
+An example of the file is presented above. <br>  
+There are 4 main parts of the file: <br> 
+1. Keyword Section 
+2. Path from where to read the file/folder (@) 
+3. Part where we show which derivatives we want to compute 
+4. Path where to save the file 
+<br> 
+
+## <b> 1. Keyword Section </b>
+
+The file starts with no blank lines. <br> 
+After the ```keywords: ``` string. We write all the needed keywords in the following format ```keywords: keyword1(option1=(), option2=()), keyword2(option1=(), option2=(), ...)```
+
+<details>
+<summary> <b> Attention </b> </summary>
+
+Usually all the options of the keywords are separated by commas without spaces. For example, 
+```var(x=(1,16,1)=int), extract_from_folder(directions=(Z,XZ))```
+
+(!) The only exception is the read_data() keyword, where we separate keywords by ", " (comma followed by a space). An example is ```read_data(delimiter=",", skiprows)```
+This is because we might be using comma as a delimiter, and therefore the the algorithm might be giving an error if we use just a comma to separate the words. 
+
+</details> 
+
+<details> 
+<summary> <b> Example of declaration of keywords </b> </summary>
+
+```
+keywords: var(x=(1,16,1)=int)
+extract_from_folder(directions=(Z,XZ))
+```
+</details> 
+
+The keyword section ends with a blank line. <br> 
+
+List of all keywords is provided in the <b> Keywords </b> section below. 
+
+
+## <b> 2. Reading the folder/file </b> 
+
+The file/folder will be indicated after the "@" sign. The program will look for this sign. <br> 
+The absolute path, written in one single line is to be provided. 
+
+<details> 
+<summary> <b> Example </b> </summary> 
+
+```
+@/Users/petru/Documents/data/m062x_c_ultrafine
+```
+
+</details> 
+
+## <b> 3. Specifying derivatives to be calculated </b> 
+
+The way in which derivatives are calculated will be described in a section further. 
+
+All the lines which are related to the derivative calculation start with the ```Derivative()``` keyword. <br>
+
+<details> 
+<summary> <b> All possible options </b> </summary> 
+
+For each option an integer number is expected. <br> 
+
+<b> order </b> - Indicated the order of the derivative. Possible options so far are 1, 2, 3. <br> 
+<b> up </b> - This shows the <b> number of the column </b>, values of which are to be used as the value of the function which we evaluate (i.e., the f(x) values). <br>
+<b> down </b> - This shows the <b> number of the column </b>, values of which are to be used as the grid points(or stencil points).
+<b> points </b> - This shows number of points to be used in the evaluation of derivative. <br>
+<b> step </b> - This shows the step used between the grid points. For example step 1, for 3 points, means that we will be using the points ```(i-1, i, i+1)```. Step 2, for 3 points, means that we will be using the points, ```(i-2, i, i+2)```. Step 3, for 5 points, means that we will be using the points ```(i-6, i-3, i, i+3, i+6)``` and so on.  <br> <br> 
+
+A variable can be declared in the keywords, and used to vary the number of points of the steps. <br>
+For example, the following line: 
+```
+keywords: var(x=(1,16,1)=int, y=(5,10,1)=int)
+extract_from_folder(directions=(Z))
+
+...
+Derivative(Order=1,up=5,down=3,points=3,step=x)
+Derivative(Order=2,up=5,down=3,points=5,step=y)
+```
+For the first line having of derivatives: <br> 
+We will calculate the first derivative, with three points, using column 5 for the function values, and column 3 as the grid. 
+And we will vary the step from 1, to 15. <br>
+For the second line of derivatives: <br> 
+We will calculate the second derivative, with five points, using column 5 for the function values, and column 3 as the grid. 
+And we will vary the step from 5 to 9. 
+
+<b> !!! Attention !!! </b> Multiple variables can be declared, but only one variable can be using in a single line of the of the derivative calculation .
+
+</details> 
+
+We can specify as many lines as we need to compute different derivatives. If we desire to iterate over number of steps, or number of variables, we will use the variable for the looping. 
+
+
+## <b> 4. Saving the file </b> 
+
+To save the file with the desired name, we need to introduce the following line in the file: 
+
+```
+path_to_save=/Users/petru/Documents/Files/test_1.csv
+```
+
+If we do not include this line, the computed derivatives will be saved automatically, the name of the file, will include the time when the computing of derivatives finished. 
+
+## <b> General comments </b> 
+* Except the blank line after the keywords section, no specific order of lines is needed. All the data can be introduced in an arbitrary order. The derivatives will be computed in the order as they appear in the file. 
+* Negative numbers can be used to specify the columns at the end of the file. So, column -1, will be the last column, -2,  second column from the end and so on. Numbers of columns that are not yet there, but will be added during the calculation also can be used. For example if the file has 10 columns, and we know that our calculations will add the columns 11, and 12, we can use them in our calculation. 
+
+
+
 # Keywords 
 
 Keywords will be specified at the beginning of the file after the "keywords: " string. 
@@ -58,5 +169,5 @@ Keywords will be specified at the beginning of the file after the "keywords: " s
 |Keyword Name | Options | General <br> Description |
 |-------------|--------|-------------|
 |extract_from_folder()| directions=(X,Y,Z)| The following keywords will extract field, energy, dipole moment, polarizability, and hyperpolarizability from all fchk files in the specified folder. <br> By default, it will show only, X, Y, Z, XX, YY, ZZ, XXX, YYY, ZZZ components. But it is possible to specify to extract only one direction, and some specific component from the fchk file. <br> For example, the option directions=(Z, YZ), will extract, the Z, ZZ, ZZZ and YZ components from fchk files. <br> All the components are listed here: https://gaussian.com/polar/ |
-|read_data()| delimiter=",", header, skiprows | The following keyword will read data from a .csv or .txt file <br> <b> Delimiter </b> option will specify which separator to use when extracting the data from a folder. By default it is a comma ",". <br>  <b> Header </b> keyword will tell the file that the file has name of the columns as the first line, and it will record the names of the columns, and will skip the first line for reading the number. <br>  <b> Skiprows </b> keywords will skip the first *skiprows* lines in the file. By default it is 0. |
-|var| x=(start,finish,step)=int| This keyword will specify (so far) only one variable over which we can iterate. Before the first "=" we specify the name of the variable, in the middle we specify the range over which this variable will iterate. (!!!) Attention (!!!), the right boundary in the interval, will not be included. For example (0, 10, 2) will generate the following range : [0, 2, 4, 6, 8]. Ten is non included in this range. After the second equal sign, we indicate the type of variable. So far only int and float types are added. 
+|read_data()| delimiter=",", header, skiprows | The following keyword will read data from a .csv or .txt file <br> <b> Delimiter </b> option will specify which separator to use when extracting the data from a folder. By default it is a comma ",". All the delimiters are to be specified inside the double quotation marks "". <br>  <b> Header </b> keyword will tell the file that the file has name of the columns as the first line, and it will record the names of the columns, and will skip the first line for reading the number. <br>  <b> Skiprows </b> keywords will skip the first *skiprows* lines in the file. By default it is 0. |
+|var| x=(start,finish,step)=int| This keyword will specify a list of variables over which we can iterate. Before the first "=" we specify the name of the variable, in the middle we specify the range over which this variable will iterate. (!!!) Attention (!!!), the right boundary in the interval, will not be included. For example (0, 10, 2) will generate the following range : [0, 2, 4, 6, 8]. Ten is non included in this range. After the second equal sign, we indicate the type of variable. So far only int and float types are added. 
