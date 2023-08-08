@@ -171,3 +171,108 @@ Keywords will be specified at the beginning of the file after the "keywords: " s
 |extract_from_folder()| directions=(X,Y,Z)| The following keywords will extract field, energy, dipole moment, polarizability, and hyperpolarizability from all fchk files in the specified folder. <br> By default, it will show only, X, Y, Z, XX, YY, ZZ, XXX, YYY, ZZZ components. But it is possible to specify to extract only one direction, and some specific component from the fchk file. <br> For example, the option directions=(Z, YZ), will extract, the Z, ZZ, ZZZ and YZ components from fchk files. <br> All the components are listed here: https://gaussian.com/polar/ |
 |read_data()| delimiter=",", header, skiprows | The following keyword will read data from a .csv or .txt file <br> <b> Delimiter </b> option will specify which separator to use when extracting the data from a folder. By default it is a comma ",". All the delimiters are to be specified inside the double quotation marks "". <br>  <b> Header </b> keyword will tell the file that the file has name of the columns as the first line, and it will record the names of the columns, and will skip the first line for reading the number. <br>  <b> Skiprows </b> keywords will skip the first *skiprows* lines in the file. By default it is 0. |
 |var| x=(start,finish,step)=int| This keyword will specify a list of variables over which we can iterate. Before the first "=" we specify the name of the variable, in the middle we specify the range over which this variable will iterate. (!!!) Attention (!!!), the right boundary in the interval, will not be included. For example (0, 10, 2) will generate the following range : [0, 2, 4, 6, 8]. Ten is non included in this range. After the second equal sign, we indicate the type of variable. So far only int and float types are added. 
+
+# Examples 
+
+A few examples are presented in the folder Examples/Derivatives/
+All of them are presented with the input file for the program, a .csv input file if it is the case, and the resulting files.
+
+<details> 
+<summary> <b> Example 1 </b> </summary> 
+
+<br>
+
+<details> 
+<summary> <b> Example1.txt </b></summary> 
+
+```
+keywords: var(x=(1,15,1)=int, y=(3,6,2)=int)
+extract_from_folder(directions=(Z))
+
+@/Users/petrumilev/Documents/projects_python/File_for_proj_girona_donostia/m062x_c_ultrafine/
+
+Derivative(Order=1,up=5,down=3,points=3,step=x)
+Derivative(Order=2,up=5,down=3,points=y,step=1)
+
+path_to_save=/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Derivatives/Example1/Example1.csv
+
+```
+
+</details>
+
+
+<br> 
+Input: Example1.txt <br> 
+Output: data_from_folder_Example1.txt, Example1.csv, Example1_WARNINGS_log.txt 
+
+This example presents an output for extracting data from fchk files in a folder, and created the following files: <br>
+1. data_from_folder_Example1.txt - which contains only data from the files in the folder, for the directions specified by the user. 
+2. Example1.csv - which contains data and the computed derivatives. 
+3. Example1_WARNINGS_log.txt - a log file for all the warnings. So far, nothing is inside of it. 
+
+<br>
+In this example, we computed derivatives of order 1, for 3 points, at steps 1 - 14, and second derivative, for points 3 and 5, and step 1. <br> 
+User can see how the variables are declared (var(x=(1,15,1)=int, y=(3,6,2)=int)), how variables are used (step=x, points=y), and in the output file (Example1.csv), numerical values of derivatives, can be found in Example1.csv file. <br> 
+
+<br> 
+
+Also, the keyword, "extract_from_folder", is used to extract the data from folder. The path to reading the folder is indicated after the symbol ```@```, and the path for saving the data is indicated after the string ```path_to_save=``` . 
+
+</details>
+
+
+<details> 
+<summary> <b> Example 2 </b> </summary> 
+
+<br>
+
+<details> 
+<summary> <b> Example2.txt </b></summary> 
+
+```
+keywords:
+read_data(delimiter=",", header)
+
+@/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Derivatives/Example2/data.csv
+
+Derivative(Order=1,up=5,down=3,points=3,step=1)
+Derivative(Order=1,up=5,down=3,points=3,step=2)
+Derivative(Order=1,up=5,down=3,points=3,step=3)
+Derivative(Order=1,up=5,down=3,points=3,step=4)
+Derivative(Order=1,up=5,down=3,points=3,step=5)
+Derivative(Order=1,up=5,down=3,points=5,step=1)
+Derivative(Order=1,up=5,down=3,points=5,step=2)
+Derivative(Order=1,up=5,down=3,points=5,step=3)
+Derivative(Order=2,up=5,down=3,points=3,step=1)
+Derivative(Order=2,up=5,down=3,points=3,step=2)
+Derivative(Order=2,up=5,down=3,points=3,step=3)
+Derivative(Order=2,up=5,down=3,points=3,step=4)
+
+path_to_save=/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Derivatives/Example2/Example2.csv
+```
+
+</details>
+
+
+<br> 
+Input: Example2.txt, data.csv <br> 
+Output: Example2.csv, Example2_WARNINGS_log.txt 
+
+This example presents the possibility of extracting data from any desired file. <br> 
+The file can be either obtained from extracting data 
+: <br>
+1. data_from_folder_Example1.txt - which contains only data from the files in the folder, for the directions specified by the user. 
+2. Example1.csv - which contains data and the computed derivatives. 
+3. Example1_WARNINGS_log.txt - a log file for all the warnings. So far, nothing is inside of it. 
+
+NOT FINISHED
+<br>
+In this example, we computed derivatives of order 1, for 3 points, at steps 1 - 14, and second derivative, for points 3 and 5, and step 1. <br> 
+User can see how the variables are declared (var(x=(1,15,1)=int, y=(3,6,2)=int)), how variables are used (step=x, points=y), and in the output file (Example1.csv), numerical values of derivatives, can be found in Example1.csv file. <br> 
+
+<br> 
+
+Also, the keyword, "extract_from_folder", is used to extract the data from folder. The path to reading the folder is indicated after the symbol ```@```, and the path for saving the data is indicated after the string ```path_to_save=``` . 
+
+</details>
+ 
