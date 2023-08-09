@@ -1,2 +1,36 @@
+# Installing Python 
+
 First of all, to use this code, the Python needs to be installed. <br> 
-Python can be installed either from [Python Website](https://www.python.org/), [Conda](https://docs.conda.io/en/latest/) package manager, or [Anaconda](https://www.anaconda.com/) package manager.  
+Python can be installed either from [Python Website](https://www.python.org/), [Conda](https://docs.conda.io/en/latest/) package manager, or [Anaconda](https://www.anaconda.com/) package manager. Using Conda is recommended as it has all the needed packages (i.e., numpy, jupyter notebook, matplotlib and many others), and it is lightweight. In case of using pure Python, installation of NumPy, SciPy, matplotlib, pandas, and jupyter notebook will be required. <b> Attention !!! </b>, when asked during the installation, check the box for  adding Python to the PATH. 
+<br> <br> 
+To check that installation was successful, in terminal (for Linux/MacOS) or PowerShell (Windows), type:
+
+```terminal 
+$ python --version 
+```
+By using ```pip list``` you can check the list of installed packages. If a package is missing, it can be installed by ```pip install numpy```, or any other package. Also, the reader is encouraged to read more on internet about different types of installing packages, and creation of Python environments. The [Numpy](https://numpy.org/install/) website can be a good start. 
+
+<details>
+<summary> <b> Attention !!! </b> </summary>
+The use of Linux/MacOS is recommended. All the code was tested on Linux systems. It should work perfectly on Windows systems, but it is possible to have some errors because of differences in how paths are being indicated. If there are any errors, please contact the author. 
+</details> 
+
+
+<details>
+<summary> <b> Using this code on HPC </b> </summary> 
+
+To run this code on HPC, you need to ensure that Python of version 3 is installed at the HPC. 
+If this is installed, usually python module can be loaded by the following command:
+
+```terminal
+module load Python
+```
+
+But, for more details please read documentation of your HPC. Also, it is recommended to avoid using this code on login nodes.
+
+</details> 
+
+# Running the code
+## Running from a single file. 
+
+Once the Python is installed, to run this code from a single file. The reader can download the [single_file_run.py](https://github.com/Petru-Milev/Girona_Donostia/blob/main/single_file_run.py)
