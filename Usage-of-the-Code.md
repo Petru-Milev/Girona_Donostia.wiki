@@ -1,0 +1,2 @@
+First of all, to use this code, the Python needs to be installed. <br> 
+Python can be installed either from [Python Website](https://www.python.org/), [Conda](https://docs.conda.io/en/latest/) package manager, or [Anaconda](https://www.anaconda.com/) package manager.  
