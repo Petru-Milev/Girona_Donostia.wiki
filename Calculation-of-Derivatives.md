@@ -357,7 +357,7 @@ List of implemented derivatives is presented in the following table:
 
 |Order | Number of Points | Steps | Formulas| 
 |-------------|--------|-------------|----------|
-|1|3, 5 | Any desired | For 3 points  $$f_x = \frac{{-f_{i-1} + 0 \cdot f_{i+0} + f_{i+1}}}{{2 \cdot (h \cdot step)^1}}$$ <br> For 5 points $$f_x = \frac{{1 \cdot f_{i-2} - 8 \cdot f_{i-1} + 0 \cdot f_{i+0} + 8 \cdot f_{i+1} - 1 \cdot f_{i+2}}}{{12 \cdot (h \cdot step)^1}}$$| 
-|2|3, 5| Any desired | For 3 points $$f_{xx} = \frac{{1 \cdot f_{i-1} - 2 \cdot f_{i+0} + 1 \cdot f_{i+1}}}{{1 \cdot 1.0 \cdot h^2}}$$ For 5 points $$f_{xx} = \frac{{-1 \cdot f_{i-2} + 16 \cdot f_{i-1} - 30 \cdot f_{i+0} + 16 \cdot f_{i+1} - 1 \cdot f_{i+2}}}{{12 \cdot (h \cdot step)^2}}$$|
-|3|5|Any desired | For 5 points $$f_{xxx} = \frac{{-1 \cdot f_{i-2} + 2 \cdot f_{i-1} + 0 \cdot f_{i+0} - 2 \cdot f_{i+1} + 1 \cdot f_{i+2}}}{{2 \cdot (h \cdot step)^3}}$$| 
-|4|5|Any desired | For 5 points $$f_{xxxx} = \frac{{1 \cdot f_{i-2} - 4 \cdot f_{i-1} + 6 \cdot f_{i+0} - 4 \cdot f_{i+1} + 1 \cdot f_{i+2}}}{{1 \cdot (h \cdot step)^4}}$$|
+|1|3, 5 | Any desired | For 3 points  $$f_x = \frac{{-f_{i-step} + 0 \cdot f_{i+0} + f_{i+step}}}{{2 \cdot (h \cdot step)^1}}$$ <br> For 5 points $$f_x = \frac{{1 \cdot f_{i-2 \cdot step} - 8 \cdot f_{i-step} + 0 \cdot f_{i+0} + 8 \cdot f_{i+step} - 1 \cdot f_{i+2 \cdot step }}}{{12 \cdot (h \cdot step)^1}}$$| 
+|2|3, 5| Any desired | For 3 points $$f_{xx} = \frac{{1 \cdot f_{i-step} - 2 \cdot f_{i+0} + 1 \cdot f_{i+step}}}{{1 \cdot 1.0 \cdot h^2}}$$ For 5 points $$f_{xx} = \frac{{-1 \cdot f_{i-2 \cdot step} + 16 \cdot f_{i-step} - 30 \cdot f_{i+0} + 16 \cdot f_{i+step} - 1 \cdot f_{i+2 \cdot step}}}{{12 \cdot (h \cdot step)^2}}$$|
+|3|5|Any desired | For 5 points $$f_{xxx} = \frac{{-1 \cdot f_{i-2 \cdot step} + 2 \cdot f_{i-step} + 0 \cdot f_{i+0} - 2 \cdot f_{i+step} + 1 \cdot f_{i+2 \cdot step }}}{{2 \cdot (h \cdot step)^3}}$$| 
+|4|5|Any desired | For 5 points $$f_{xxxx} = \frac{{1 \cdot f_{i-2 \cdot step} - 4 \cdot f_{i-step} + 6 \cdot f_{i+0} - 4 \cdot f_{i+step} + 1 \cdot f_{i + 2 \cdot step}}}{{1 \cdot (h \cdot step)^4}}$$|
