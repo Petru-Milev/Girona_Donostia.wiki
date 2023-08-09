@@ -361,3 +361,74 @@ List of implemented derivatives is presented in the following table:
 |2|3, 5| Any desired | For 3 points $$f_{xx} = \frac{{1 \cdot f_{i-step} - 2 \cdot f_{i+0} + 1 \cdot f_{i+step}}}{{1 \cdot 1.0 \cdot h^2}}$$ For 5 points $$f_{xx} = \frac{{-1 \cdot f_{i-2 \cdot step} + 16 \cdot f_{i-step} - 30 \cdot f_{i+0} + 16 \cdot f_{i+step} - 1 \cdot f_{i+2 \cdot step}}}{{12 \cdot (h \cdot step)^2}}$$|
 |3|5|Any desired | For 5 points $$f_{xxx} = \frac{{-1 \cdot f_{i-2 \cdot step} + 2 \cdot f_{i-step} + 0 \cdot f_{i+0} - 2 \cdot f_{i+step} + 1 \cdot f_{i+2 \cdot step }}}{{2 \cdot (h \cdot step)^3}}$$| 
 |4|5|Any desired | For 5 points $$f_{xxxx} = \frac{{1 \cdot f_{i-2 \cdot step} - 4 \cdot f_{i-step} + 6 \cdot f_{i+0} - 4 \cdot f_{i+step} + 1 \cdot f_{i + 2 \cdot step}}}{{1 \cdot (h \cdot step)^4}}$$|
+
+<br> 
+
+## Adding new formulas 
+
+New formulas/point numbers can be added by request by writing to author, or the code can be changed manually. To add more computing points, we need to find one of the following functions in the ```functions for lybray.py```
+
+<details>
+<summary> <b> Functions for derivatives </b> </summary> 
+
+```python 
+def calc_first_derivative(vector_x, f, n_points=3, step = 1):
+    ...
+
+def calc_second_derivative(vector_x, f, n_points=3, step = 1):
+    ...
+
+def calc_third_derivative(vector_x, f, n_points=5, step = 1):
+    ...
+
+def calc_fourth_derivative(vector_x, f, n_points=3, step = 1):
+    ...
+
+```
+
+</details> 
+
+Inside these functions we need to find the ```def three_points(i, step, h)``` or any other similar function. And near it we introduce the name for the new desider function, and the formula. Already existing functions can be used as a template. <br> <br>
+
+After it, inside the same derivative function where we introduced our new function, we look for the ```map_function = {...}``` line, and we add the desired keyword, and map it to the name of our desired function. 
+
+<details> 
+<summary> <b> Example </b> </summary>
+
+<details> 
+<summary> <b> The block of code BEFORE adding new function </b> </summary> 
+
+```python 
+    def three_points(i, step, h):
+        return (-1*f[i - step]+1*f[i + step])/(2*1.0*(h*step)**1)
+    def five_points(i, step, h):
+        return (1*f[i-2*step]-8*f[i-1*step]+0*f[i+0]+8*f[i+1*step]-1*f[i+2*step])/(12*1.0*(h*step)**1)
+    i = 0
+    map_functions = {"3" : three_points, "5" : five_points}
+
+```
+
+</details> 
+
+<details> 
+<summary> <b> The block of code AFTER adding new function </b> </summary> 
+
+```python 
+    def three_points(i, step, h):
+        return (-1*f[i - step]+1*f[i + step])/(2*1.0*(h*step)**1)
+    def five_points(i, step, h):
+        return (1*f[i-2*step]-8*f[i-1*step]+0*f[i+0]+8*f[i+1*step]-1*f[i+2*step])/(12*1.0*(h*step)**1)
+    def new_function(i, step, h):
+        return (f[i+step] - f[i])/h
+    i = 0
+    map_functions = {"3" : three_points, "5" : five_points, "new" : new_function}
+
+```
+
+</details> 
+
+</details>  
+
+But, if the new functions are to be added, the user is encouraged to take a look at this part of code to understand how it works, and debug if needed. 
+
+Also, if the reader wants to add new "orders" of the function, or new ways of computing it, user can define any desired function with the same indentation as the ```calc_first_derivative(...),``` only after it, the reader is required to add the new function, to the mapping of functions in the ```print_derivatives(...)``` function. The mechanism is similar to the one described for adding new points. 
