@@ -178,7 +178,7 @@ A few examples are presented in the folder Examples/Derivatives/
 All of them are presented with the input file for the program, a .csv input file if it is the case, and the resulting files.
 
 <details> 
-<summary> <b> Example 1 </b> </summary> 
+<summary> <b> Example 1. Use of extract_from_folder(), and var keywords. </b> </summary> 
 
 <br>
 
@@ -222,7 +222,7 @@ Also, the keyword, "extract_from_folder", is used to extract the data from folde
 
 
 <details> 
-<summary> <b> Example 2 </b> </summary> 
+<summary> <b> Example 2. Use of read_data() keyword. </b> </summary> 
 
 <br>
 
@@ -259,20 +259,105 @@ Input: Example2.txt, data.csv <br>
 Output: Example2.csv, Example2_WARNINGS_log.txt 
 
 This example presents the possibility of extracting data from any desired file. <br> 
-The file can be either obtained from extracting data 
-: <br>
-1. data_from_folder_Example1.txt - which contains only data from the files in the folder, for the directions specified by the user. 
-2. Example1.csv - which contains data and the computed derivatives. 
-3. Example1_WARNINGS_log.txt - a log file for all the warnings. So far, nothing is inside of it. 
+The file can be either obtained from extracting data or a file with information of user: <br>
+1. data.txt - a file chosen by the user 
+2. Example2.csv - which contains user data and the computed derivatives. 
+3. Example2_WARNINGS_log.txt - a log file for all the warnings. So far, nothing is inside of it. 
 
-NOT FINISHED
 <br>
-In this example, we computed derivatives of order 1, for 3 points, at steps 1 - 14, and second derivative, for points 3 and 5, and step 1. <br> 
-User can see how the variables are declared (var(x=(1,15,1)=int, y=(3,6,2)=int)), how variables are used (step=x, points=y), and in the output file (Example1.csv), numerical values of derivatives, can be found in Example1.csv file. <br> 
-
-<br> 
-
-Also, the keyword, "extract_from_folder", is used to extract the data from folder. The path to reading the folder is indicated after the symbol ```@```, and the path for saving the data is indicated after the string ```path_to_save=``` . 
+In this example, we compute multiple different derivatives without using the variables to loop over. The reader can how to calculate multiple different derivatives. <br> 
+The read_data(delimiter=",", header) keyword tell the program that it needs to read data from a file, that data is separated by comma, and that his file has a header (in further examples we will see an example of the data without a header). <br> 
+Delimiter can be changed to any desired delimiter, it can be a space, a semicolon, slashes, or any separator that is used in the user's file. 
 
 </details>
- 
+
+<details> 
+<summary> <b> Example 3. Use of skiprows, and header. No use of var. </b> </summary> 
+
+<br>
+
+<details> 
+<summary> <b> Example3.txt </b></summary> 
+
+```
+keywords: 
+read_data(delimiter=",", skiprows=10, header)
+
+@/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Derivatives/Example3/data_skiprows10.csv
+
+Derivative(Order=1,up=5,down=3,points=3,step=1)
+Derivative(Order=1,up=5,down=3,points=5,step=2)
+Derivative(Order=1,up=5,down=3,points=5,step=3)
+Derivative(Order=1,up=5,down=3,points=5,step=4)
+
+path_to_save=/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Derivatives/Example3/Example3.csv
+```
+
+</details>
+
+
+<br> 
+Input: Example3.txt, data_skiprows10.csv <br> 
+Output: Example3.csv, Example3_WARNINGS_log.txt 
+
+<br>
+
+This example presents the possibility of extracting data from any desired file. <br> 
+The difference from the Example two, is the use of the ```skiprows``` keyword. The reader can check the data_skiprows10.csv file, and see that the file starts with 10 lines of text, which need to be skipped, and the data will be read after these lines. The use of ```header``` keyword, tell the program that first line after the ten text rows, is header of the part of file with data. <br>
+The file can be either obtained from extracting data or a file with information of user: <br>
+1. data_skiprows10.txt - a file chosen by the user 
+2. Example3.csv - which contains user data and the computed derivatives. 
+3. Example3_WARNINGS_log.txt - a log file for all the warnings. So far, nothing is inside of it. 
+
+</details>
+
+<details> 
+<summary> <b> Example 4. Use of var, skiprows, and no header </b> </summary> 
+
+<br>
+
+<details> 
+<summary> <b> Example4.txt </b></summary> 
+
+```
+keywords: var(x=(1,4,1)=int)
+read_data(delimiter=",", skiprows=11)
+
+@/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Derivatives/Example3/data_skiprows10.csv
+
+Derivative(Order=1,up=5,down=3,points=3,step=x)
+
+path_to_save=/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Derivatives/Example4/Example4.csv
+```
+
+</details>
+
+
+<br> 
+Input: Example4.txt, data_skiprows10_no_header.csv <br> 
+Output: Example4.csv, Example4_WARNINGS_log.txt 
+
+<br>
+
+This example presents the possibility of extracting data from any desired file. <br> 
+The difference from the Example3, is the use of the ```skiprows``` keyword but the keyword ```header``` is not used. The reader can check the data_skiprows10.csv file, and see that the file starts with 10 lines of text, which need to be skipped, and the data will be read after these lines. The ```header``` keyword is not used, therefore the data will be read immediately after the 10 lines, and the header will be generated automatically a <br>
+The file can be either obtained from extracting data or a file with information of user: <br>
+1. data_skiprows10.txt - a file chosen by the user 
+2. Example3.csv - which contains user data and the computed derivatives. 
+3. Example3_WARNINGS_log.txt - a log file for all the warnings. So far, nothing is inside of it. 
+
+</details>
+
+
+# Derivatives 
+
+So far, only derivatives computed by the central difference are implemented. 
+
+List of implemented derivatives is presented in the following table: 
+
+|Order | Number of Points | Steps | Formulas| 
+|-------------|--------|-------------|----------|
+|1|3, 5 | Any desired | For 3 points  $$f_x = \frac{{-f_{i-1} + 0 \cdot f_{i+0} + f_{i+1}}}{{2 \cdot (h \cdot step)^1}}$$ <br> For 5 points $$f_x = \frac{{1 \cdot f_{i-2} - 8 \cdot f_{i-1} + 0 \cdot f_{i+0} + 8 \cdot f_{i+1} - 1 \cdot f_{i+2}}}{{12 \cdot (h \cdot step)^1}}$$| 
+|2|3, 5| Any desired | For 3 points $$f_{xx} = \frac{{1 \cdot f_{i-1} - 2 \cdot f_{i+0} + 1 \cdot f_{i+1}}}{{1 \cdot 1.0 \cdot h^2}}$$ For 5 points $$f_{xx} = \frac{{-1 \cdot f_{i-2} + 16 \cdot f_{i-1} - 30 \cdot f_{i+0} + 16 \cdot f_{i+1} - 1 \cdot f_{i+2}}}{{12 \cdot (h \cdot step)^2}}$$|
+|3|5|Any desired | For 5 points $$f_{xxx} = \frac{{-1 \cdot f_{i-2} + 2 \cdot f_{i-1} + 0 \cdot f_{i+0} - 2 \cdot f_{i+1} + 1 \cdot f_{i+2}}}{{2 \cdot (h \cdot step)^3}}$$| 
+|4|5|Any desired | For 5 points $$f_{xxxx} = \frac{{1 \cdot f_{i-2} - 4 \cdot f_{i-1} + 6 \cdot f_{i+0} - 4 \cdot f_{i+1} + 1 \cdot f_{i+2}}}{{1 \cdot (h \cdot step)^4}}$$|
