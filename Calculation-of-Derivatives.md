@@ -29,8 +29,9 @@ To exit Python type:
 ```python 
 >>>exit()
 ```
+(But, it is not yet implemented as a library.)<br>
 
-(But, it is not yet implemented as a library.)
+More detailed information on how to run the script can be found in the following section [Installing of Python and Usage of the Code](https://github.com/Petru-Milev/Girona_Donostia/wiki/Installing-of-Python-and-Usage-of-the-Code#installing-python)
 </details>
 
 <details> 
