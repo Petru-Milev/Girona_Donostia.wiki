@@ -10,7 +10,7 @@ To calculate the derivatives we will need to create an input file, and run it by
 
 <br> **From The command line**
 ```bash
-$ python -u "/Users/petru/Documents/filename.py" path/to/file
+$ python -u "/Users/petru/Documents/filename.py" "derivative" "absolute/path/to/file"
 ```
 
 Or **from Python itself** <br>
@@ -29,6 +29,8 @@ To exit Python type:
 ```python 
 >>>exit()
 ```
+
+(But, it is not yet implemented as a library.)
 </details>
 
 <details> 
