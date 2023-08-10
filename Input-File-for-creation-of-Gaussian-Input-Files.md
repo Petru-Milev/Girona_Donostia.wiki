@@ -1,58 +1,133 @@
 Input file is very much similar to Gaussian input file, the only difference is the addition of the needed keywords and blocks with information to be read by Python. 
 
+# Running the file 
+
+<details> 
+<summary> <b> Running the file </b> </summary>
+
+<br> **From The command line**
+```bash
+$ python -u "/Users/petru/Documents/filename.py" "create_input" "absolute/path/to/file"
+```
+
+Or **from Python itself** <br>
+Entering into Python:
+```console
+$ python
+```
+When in Python, type the following:
+```python
+>>>import numpy as np 
+>>>import donostia_girona as dg 
+>>>path = "path/to/your/file" 
+>>>read_calc_deriv_file(path)
+```
+To exit Python type:
+```python 
+>>>exit()
+```
+(But, it is not yet implemented as a library.)<br>
+
+More detailed information on how to run the script can be found in the following section [Installing of Python and Usage of the Code](https://github.com/Petru-Milev/Girona_Donostia/wiki/Installing-of-Python-and-Usage-of-the-Code#installing-python)
+
+</details>
+
+
+
 <details>
-<summary><b>Example of Gaussian Input File</b></summary>
+
+<summary> <b> Example of Input File </b> </summary>
 
 ``` 
-keywords: gen_e_field_direction(1, 90, 45, -0.0005, 0.0005, 11, spherical, linear) new_kw update_old_chk(zero) basis_set(origin) change_kw(grid1, delete) read_geom()
+keywords: gen_e_field_direction(0, 0, 1, -0.0025, 0.0025, 0.00005, cartesian, step) update_old_chk(n-1) basis_set(origin) read_geom() new_kw
+zip((cphf(grid=sg1grid), delete), (sg1grid, 350974, fine, 750974, superfine, ultrafine)) 
+
+
+***kw_e_field_calc***
+#P B3LYP
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=check density=current ChkBasis guess=(read) IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(Conver=11,MaxCycles=300) Integral(Grid=sg1grid,Acc2E=14)
+IOp(3/14=-6) polar cphf(grid=sg1grid)
+***kw_e_field_calc***
 
 ***kw_basis_set***
-Li C N 0
-STO-3G
+B N Li H 0
+6-31+G(d)
 ****
 ***kw_basis_set***
 
-***kw_e_field_calc***
-#M062X
-new_kw1
-new_kw2
-geom=check
-***kw_e_field_calc***
-
 ***start_gaussian_file***
-%nproc=2
-%mem=12Gb
-%Oldchk=hf_M062X_Z+0.chk
-%chk=hf_M062X_Z-1.chk
-#P M062X
-keyword_line 1
-keyword_line 2
-...
-keyword_line n
+%nproc=8
+%mem=24Gb
+%oldchk=
+%chk=lib_bnnt-3_LC-BLYP.chk
+#P B3LYP/gen
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=nocrowd density=current IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(XQC,Conver=11,MaxCycles=300) Integral(Grid=sg1grid,Acc2E=14)
+IOp(3/33=5) polar cphf(grid=sg1grid)
 
-Performing M062X calculation and saving the results
-F=Z-1.dF
-dF=0.001au
+Performing B3LYP calculation and saving the results
 
-0 1
-@/Users/user/Documents/geometry_test.txt
+0 2
+@/Users/petru/Documents/geometry.txt
 ```
+
 </details>
 
 After the "***start_gaussian_file***" line, the structure is identical to the gaussian File 
 
+All files will be created in the folder where file is situated. So for each input file, a new folder needs to be created. 
 
-The input file can be read using following command in Python:
+# Structure of the file 
 
-```python
-import numpy as np 
-from donostia_girona_import * 
+An example of the file is presented above. 
 
-path = "path/to/file"
-read_input_file(path)
+There are 3 main parts of the file 
+
+1. Keywords 
+2. Additional input to the keywords 
+3. Gaussian input file (with minor changes which are related to the keywords introduced in section 1. 
+
+## <b> 1. Keyword Section </b>
+
+The file starts with no blank lines. <br> 
+After the ```keywords: ``` string. We write all the needed keywords in the following format ```keywords: keyword1(option1=(), option2=()), keyword2(option1=(), option2=(), ...)```
+
+Keywords can be specified in multiple lines. The keyword section ends with a blank line. 
+
+The keywords can be separated by spaces(" "), or comma and a space (", "). The list of all available keywords is provided in a section further. 
+
+## <b> 2. Additional input to the keywords. </b> 
+
+Some keywords might require using additional input data. For example, it is possible to specify a different set of keywords for the files which have electric field. This is done with the following structure:
+
+```
+***kw_e_field_calc***
+new_keyword_line_1
+new_keyword_line_2
+***kw_e_field_calc***
 ```
 
-All files will be created in the folder where file is situated. So for each input file, a new folder needs to be created. 
+The block starts with a specific word, for example for electric fields it is ```kw_e_field_calc```. And enclosed in this block, the new input is specified. If any keyword requires additional info, it will be specified in the description of this keyword. Also, do not forget to add the ```new_kw``` keyword, if new keywords are being specified. 
+
+## 3. Gaussian Input File 
+
+After the first two sections are completed. We need to write ```***start_gaussian_file***```, and the structure of the file is identical to the one which is to be submitted to Gaussian. 
+
+**Important Things to keep in mind/Differences from the format for submitting a job to Gaussian**
+
+* The keywords specified in the Gaussian Section will be used for the file with (0, 0, 0) electric field. If it is specified by keywords at the start of the file, a different set of gaussian keywords can be specified. 
+
+* If it is desired to use old checkpoint files for files with electric field, but not to use checkpoint file for the file with 0 field, then we use the line ```%oldchk=``` to reserve this line for writing the oldchk files. This line will be deleted for the files which do not use an oldchk file. 
+
+* If the ```read_geom``` keyword is specified, than instead of writing the Geometry Coordinates we specify the absolute path to the geometry coordinates in the following format ```@absolute/path/to/geometry```
+
+* Naming of all resulting files will derive from the naming of the submitted file. 
+
 
 # Keywords 
 
@@ -69,7 +144,8 @@ In the following table is a general description of the keywords. A detailed desc
 |update_old_chk| n-1, zero, *file_name* | This keyword will update old checkpoints in all created files. <br> __n-1__ - Files will be referencing the file which has the previous values of  electric field. For example, value (-5, 0, 0) will be referencing (-4, 0, 0), which will be referencing (-3, 0, 0) and so on until it reaches (0, 0, 0) value. oldchk file for the file without electric field will not be updated. <br> __zero__ - All files will be referencing file with (0,0,0) electric field| __*file_name*__ - This option will use as a reference the file indicated in the options. Whole name of the file as you wish to use it in Gaussian needs to be used. <br> This is for the cases when a certain file is to be referenced, or when some of previous methods give error. | 
 |basis_set| origin, all, *file_name* | This keyword will introduce the desired basis set in the input files. It will automatically add "/gen" to the first line of keywords if this option has not been specified by the user. <br> __origin__ - This keyword will add basis set only to file with (0, 0, 0) electric field. <br> __all__ - This keyword will add basis set to all files <br> __*file_name*__ - This keyword will add basis set to the file whose name is specified. The full name of the file needs to be specified. This is for the case when we add basis set for a certain file, or when previous options give an error.| 
 |change_kw| (word_to_change, *list_of_words) <br> (word_to_delete, delete)| This keyword will change a keyword in the input file, with a word from the list of words. A new folder with the new file inputs will be created. An arbitrary number of changes can be added <br> Using delete as the desired word to change, will delete the desired keyword from the list of keywords. Full name of the keyword needs to be provided|
-|read_geom| None | This keyword will tell the program to look for the geometry at the location specified after the "@" sign. Full path for the keyword is to be provided. The geometry will not be added to the files where in gaussian keywords is a specification which implies reading keyword from a fchk file. | 
+|read_geom| None | This keyword will tell the program to look for the geometry at the location specified after the "@" sign. Full path for the keyword is to be provided. The geometry will not be added to the files where in gaussian keywords is a specification which implies reading keyword from a fchk file.|
+|zip()|(original_kw1, replacement_kw1, replacement_kw2, ...), (original_kw2, replacement_kw1, replacement_kw2, ...), ... ) | This keyword will tell the program, to find the Gaussian keywords specified as options (_original_kw1, original_kw2, ..._ ), and it will replace them iteratively with replacement_kw. This function will make all possible combinations of keywords 
 
 ## Detailed Description of the keywords 
 
