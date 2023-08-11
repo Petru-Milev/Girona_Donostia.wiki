@@ -126,7 +126,7 @@ After the first two sections are completed. We need to write ```***start_gaussia
 
 * If the ```read_geom``` keyword is specified, than instead of writing the Geometry Coordinates we specify the absolute path to the geometry coordinates in the following format ```@absolute/path/to/geometry```
 
-* Naming of all resulting files will derive from the naming of the submitted file. 
+* Name of all resulting files will derive from the naming of the submitted file. 
 
 
 # Keywords 
@@ -145,7 +145,7 @@ In the following table is a general description of the keywords. A detailed desc
 |basis_set| origin, all, *file_name* | This keyword will introduce the desired basis set in the input files. It will automatically add "/gen" to the first line of keywords if this option has not been specified by the user. <br> __origin__ - This keyword will add basis set only to file with (0, 0, 0) electric field. <br> __all__ - This keyword will add basis set to all files <br> __*file_name*__ - This keyword will add basis set to the file whose name is specified. The full name of the file needs to be specified. This is for the case when we add basis set for a certain file, or when previous options give an error.| 
 |change_kw| (word_to_change, *list_of_words) <br> (word_to_delete, delete)| This keyword will change a keyword in the input file, with a word from the list of words. A new folder with the new file inputs will be created. An arbitrary number of changes can be added <br> Using delete as the desired word to change, will delete the desired keyword from the list of keywords. Full name of the keyword needs to be provided|
 |read_geom| None | This keyword will tell the program to look for the geometry at the location specified after the "@" sign. Full path for the keyword is to be provided. The geometry will not be added to the files where in gaussian keywords is a specification which implies reading keyword from a fchk file.|
-|zip()|(original_kw1, replacement_kw1, replacement_kw2, ...), (original_kw2, replacement_kw1, replacement_kw2, ...), ... ) | This keyword will tell the program, to find the Gaussian keywords specified as options (_original_kw1, original_kw2, ..._ ), and it will replace them iteratively with replacement_kw. This function will make all possible combinations of keywords 
+|zip()|((original_kw0, delete), (original_kw1, replacement_kw1, replacement_kw2, ...), (original_kw2, replacement_kw1, replacement_kw2, ...), ... ) | This keyword will tell the program, to find the Gaussian keywords specified as options (_original_kw1, original_kw2, ..._ ), and it will replace them iteratively with replacement_kw. This function will make all possible combinations of keywords. <br> <b> Attention </b> Use first the keywords that you desire to delete, and then all other replacement options.| 
 
 ## Detailed Description of the keywords 
 
@@ -216,3 +216,38 @@ STO-6G
 <br>
 The new created folders will be in the folder where the initial folder with file is. 
 </details>
+
+<details>
+<summary><b>zip</b></summary>
+<br>
+Options: ((original_kw0, delete), (original_kw1, replacement_kw1, replacement_kw2, ...), (original_kw2, replacement_kw1, replacement_kw2, ...), ... ). 
+
+This keyword will make all the possible combinations between original keywords, and their replacements. <b> Attention </b> Use first the keywords that you desire to delete, and then all other replacement options. For example, the option, zip((cphf(grid=sg1grid), delete), (sg1grid, fine, superfine), (XQC, QC)), will generate the files with the following set of keyword:
+<details> 
+<summary> <b> Generated Keywords </b> </summary> 
+
+```
+(cphf(grid=sg1grid), sg1grid, XQC),
+(cphf(grid=sg1grid), sg1grid, QC),
+(cphf(grid=fine), fine, XQC),
+(cphf(grid=fine), fine, QC),
+(cphf(grid=ultrafine), ultrafine, XQC),
+(cphf(grid=ultrafine), ultrafine, QC), 
+(..., sg1grid, XQC),
+(..., sg1grid, QC),
+(..., fine, XQC),
+(..., fine, QC),
+(..., ultrafine, XQC),
+(..., ultrafine, QC)
+```
+Where we have "...", the keyword was deleted. So, in total we have 2*3*2 = 12 combination of keywords, which will be in 12 different folders. The folders will be created at the same location where the folder containing the input file is. <br> 
+<br> 
+This keyword, will be changing the occurrence of the desired keyword in all specified sets of keywords, and in all lines, not only once. 
+</details>
+
+# Examples 
+
+A few examples are presented in the folder Examples/Input_File_Creation/ . All of them are presented with the input file for the program, and all the resulting files and folders. 
+
+
+
