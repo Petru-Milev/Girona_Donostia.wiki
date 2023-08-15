@@ -240,14 +240,128 @@ This keyword will make all the possible combinations between original keywords, 
 (..., ultrafine, XQC),
 (..., ultrafine, QC)
 ```
-Where we have "...", the keyword was deleted. So, in total we have 2*3*2 = 12 combination of keywords, which will be in 12 different folders. The folders will be created at the same location where the folder containing the input file is. <br> 
+Where we have "...", the keyword was deleted. So, in total we have 2\*3\*2 = 12 combination of keywords, which will be in 12 different folders. The folders will be created at the same location where the folder containing the input file is. <br> 
 <br> 
 This keyword, will be changing the occurrence of the desired keyword in all specified sets of keywords, and in all lines, not only once. 
+</details>
 </details>
 
 # Examples 
 
-A few examples are presented in the folder Examples/Input_File_Creation/ . All of them are presented with the input file for the program, and all the resulting files and folders. 
+A few examples are presented in the folder Examples/Create_Input_Files/ . All of them are presented with the input file for the algorithm, and all the resulting files and folders. 
+
+<details> 
+<summary> <b> Example 1. Generating files. Cartesian Coordinates. Oldchk n-1 </b> </summary> 
+
+<details> 
+<summary> <b> Example 1 </b> </summary> 
+
+```
+keywords: gen_e_field_direction(0, 0, 1, -0.0025, 0.0025, 0.0005, cartesian, step) update_old_chk(n-1) basis_set(origin) read_geom() new_kw
+automatically_update_kw
+
+***kw_e_field_calc***
+#P M062X
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=check density=current ChkBasis guess=(read) IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(Conver=11,MaxCycles=300) Integral(Grid=fine,Acc2E=14)
+IOp(3/14=-6) polar
+***kw_e_field_calc***
+
+***kw_basis_set***
+B N Li H 0
+6-31+G(d)
+****
+***kw_basis_set***
+
+***start_gaussian_file***
+%nproc=8
+%mem=24Gb
+%oldchk=
+%chk=M062X_101.chk
+#P M062X/gen
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=nocrowd density=current IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(XQC,Conver=11,MaxCycles=300) Integral(Grid=fine,Acc2E=14)
+IOp(3/33=5) polar
+
+Title Example1
+Cartesian Coordinates. Z direction. Referencing all chk to n-1
+
+0 2
+@/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Create_Input_Files/Example1/geometry.txt
+```
+
+</details> 
+
+Input File: lib_bnnt-3_M062X_Example_1.txt <br> 
+Output Files: Everything else in the folder. <br> 
+
+Running the file from terminal: 
+```terminal
+$ python "/Users/petrumilev/Documents/projects_python/project_girona_donostia/single_file_run.py" "create_input" "/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Create_Input_Files/Example5/lib_bnnt-3_M062X_Example_5.txt"
+```
+
+<br> 
+
+In this example we generate Gaussian input files, with electric field ranging from -0.0025 to 0.0025, with a step of 0.005. The electric field is pointing in the Z direction. In total 11 input files are created. The reader can observe that keywords for the 0 field and for all other files are different. <br>
+**update_old_chk(n-1)** keyword tells the program to use for oldchk file, the file with the previous value of the electric field. I.e., the file with 0.0005, will be taking oldchk from 0; 0.0010, will be taking oldchk from 0.0005; -0.0010, will be taking oldchk from -0.0005, and so on. The file with the zero field is not using the oldchk file, because in the input file, at line 22 ```%oldchk=``` we left it blank. If we wrote there any file name, then the file with 0 electric field would be using that name for the oldchk. <br>
+**basis_set(origin)** tells the program that we will specify the basis set for the (0, 0, 0). (and for all other files the basis set will be read from the oldchk) <br> 
+**new_kw** keyword tells the program that we want to use new keyword for the files with electric field different from 0. <br> 
+**read_geom()** keyword tell the program to read the geometry from the specified path at ```@```. Because we used ```update_old_chk(n-1)``` keyword, the program will not write the geometry to all other files except the origin (0, 0, 0, e field), and will update the keywords for all other files to be able to read the geometry. 
+**automatically_update_kw** does the automatic update of the gaussian keywords. It will check that there are special keywords for different methods, and that keywords needed to read the geometry are introduced (and many other check that are either already implemented, or will be done in the future).  <br> <br>
+
+The user in encouraged to check the files in the folder and see the differences between the file with 0 field, and all other files.  
+</details> 
+
+<details> 
+<summary> <b> Example 2. Using spherical coordinates. </b> </summary>
+<details>
+<summary> <b> Example 2 </b> </summary>
+```
+keywords: gen_e_field_direction(0, 0, 90, -0.0025, 0.0025, 11, spherical, linear) update_old_chk(n-1) basis_set(origin) read_geom() new_kw
+automatically_update_kw
+
+***kw_e_field_calc***
+#P M062X
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=check density=current ChkBasis guess=(read) IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(Conver=11,MaxCycles=300) Integral(Grid=fine,Acc2E=14)
+IOp(3/14=-6) polar
+***kw_e_field_calc***
+
+***kw_basis_set***
+B N Li H 0
+6-31+G(d)
+****
+***kw_basis_set***
+
+***start_gaussian_file***
+%nproc=8
+%mem=24Gb
+%oldchk=
+%chk=M062X_101.chk
+#P M062X/gen
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=nocrowd density=current IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(XQC,Conver=11,MaxCycles=300) Integral(Grid=fine,Acc2E=14)
+IOp(3/33=5) polar
+
+Title Example2
+Spherical Coordinates. Z direction. Referencing all chk to n-1
+
+0 2
+@/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Create_Input_Files/Example2/geometry.txt
+
+
+```
+</details>
+
+</details> 
 
 
 
