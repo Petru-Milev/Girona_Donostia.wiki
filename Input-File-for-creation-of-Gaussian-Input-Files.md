@@ -306,8 +306,8 @@ $ python "/Users/petrumilev/Documents/projects_python/project_girona_donostia/si
 
 <br> 
 
-In this example we generate Gaussian input files, with electric field ranging from -0.0025 to 0.0025, with a step of 0.005. The electric field is pointing in the Z direction. In total 11 input files are created. The reader can observe that keywords for the 0 field and for all other files are different. <br>
-**update_old_chk(n-1)** keyword tells the program to use for oldchk file, the file with the previous value of the electric field. I.e., the file with 0.0005, will be taking oldchk from 0; 0.0010, will be taking oldchk from 0.0005; -0.0010, will be taking oldchk from -0.0005, and so on. The file with the zero field is not using the oldchk file, because in the input file, at line 22 ```%oldchk=``` we left it blank. If we wrote there any file name, then the file with 0 electric field would be using that name for the oldchk. <br>
+In this example we generate Gaussian input files, with electric field ranging from -0.0025 to 0.0025, with a step of 0.005. The electric field is pointing in the Z direction. In total 11 input files are created. The reader can observe that keywords for the 0 field and for all other files are different. <br> <br>
+**update_old_chk(n-1)** keyword tells the program to use for oldchk file, the file with the previous value of the electric field. I.e., the file with 0.0005, will be taking oldchk from 0; 0.0010, will be taking oldchk from 0.0005; -0.0010, will be taking oldchk from -0.0005, and so on. The file with the zero field is not using the oldchk file, because in the input file, at line 22 ```%oldchk=``` we left it blank. If we wrote there any file name, then the file with 0 electric field would be using that name for the oldchk. <br> <br>
 **basis_set(origin)** tells the program that we will specify the basis set for the (0, 0, 0). (and for all other files the basis set will be read from the oldchk) <br> 
 **new_kw** keyword tells the program that we want to use new keyword for the files with electric field different from 0. <br> 
 **read_geom()** keyword tell the program to read the geometry from the specified path at ```@```. Because we used ```update_old_chk(n-1)``` keyword, the program will not write the geometry to all other files except the origin (0, 0, 0, e field), and will update the keywords for all other files to be able to read the geometry. 
@@ -360,6 +360,8 @@ Spherical Coordinates. Z direction. Referencing all chk to n-1
 
 ```
 </details>
+
+This example is identical to Example 1, but here we use the 
 
 </details> 
 
