@@ -320,6 +320,7 @@ The user in encouraged to check the files in the folder and see the differences 
 <summary> <b> Example 2. Using spherical coordinates. </b> </summary>
 <details>
 <summary> <b> Example 2 </b> </summary>
+
 ```
 keywords: gen_e_field_direction(0, 0, 90, -0.0025, 0.0025, 11, spherical, linear) update_old_chk(n-1) basis_set(origin) read_geom() new_kw
 automatically_update_kw
@@ -361,9 +362,127 @@ Spherical Coordinates. Z direction. Referencing all chk to n-1
 ```
 </details>
 
-This example is identical to Example 1, but here we use the 
+This example is identical to Example 1, but here we use the spherical coordinate to indicate the coordinates. The coordinates are specified as      
+(r, theta, phi) which denote radial distance, inclination (or elevation), and azimuth, respectively. <br>
+θ the angle measured away from the +Z axis <br>
+φ has a range of 360° <br>
+θ has a range of 180°, running from 0° to 180° <br> <br>
+
+Here we used (0, 0, 90). The value of r is not important, because it will be rescaled later to have the values of desired e-field. <br>
+Also, when generating data, ```gen_e_field_direction(0, 0, 1, -0.0025, 0.0025, 11, cartesian, linear)```, was used. Compared to example 1, where we used step 0.0005, here we will generate 11 equally spaced points on the interval, and the reader can see that the files will be identical to the ones generated in Example 1. 
+To understand the usage of other keywords, please read Example1. 
 
 </details> 
+
+<details> 
+<summary><b> Example 3. Polar Coordinates. Not using old checkpoint files.</b> </summary> 
+
+<details>
+<summary> <b> Example 3 </b> </summary> 
+
+```
+keywords: gen_e_field_direction(0, 0, 1, -0.0025, 0.0025, 11, cylindrical, linear) basis_set(origin) read_geom() new_kw
+automatically_update_kw
+
+***kw_e_field_calc***
+#P M062X
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=check density=current ChkBasis guess=(read) IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(Conver=11,MaxCycles=300) Integral(Grid=fine,Acc2E=14)
+IOp(3/14=-6) polar
+***kw_e_field_calc***
+
+***kw_basis_set***
+B N Li H 0
+6-31+G(d)
+****
+***kw_basis_set***
+
+***start_gaussian_file***
+%nproc=8
+%mem=24Gb
+%chk=M062X_101.chk
+#P M062X/gen
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=nocrowd density=current IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(XQC,Conver=11,MaxCycles=300) Integral(Grid=fine,Acc2E=14)
+IOp(3/33=5) polar
+
+Title Example3
+Cylindrical Coordinates  Coordinates. Z direction. Not using fchk
+
+0 2
+@/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Create_Input_Files/Example3/geometry.txt
+```
+
+</details> 
+
+This example is similar to Example 1 and 2, but here we use cylindrical coordinates. The coordinates are specified as (ρ, φ, z) and are defined as: <br> <br> 
+
+The radial distance ρ is the Euclidean distance from the z-axis to the point P. <br> 
+The azimuth φ is the angle between the reference direction on the chosen plane and the line from the origin to the projection of P on the plane. <br> 
+The axial coordinate or height z is the signed distance from the chosen plane to the point P. <br> 
+
+So the used coordinates are (0, 0, 1). The value of h here is not important because it will be rescaled later to match the specified e-fields. Also the reader can see that we are not using checkpoints in this example. To understand the usage of other keywords, please read Example1.
+</details> 
+
+<details> 
+<summary> <b> Example 4 Referencing all oldchk to 0 file.  </b> </summary>
+
+<details> 
+<summary> <b> Example 4 </b> </summary> 
+
+```
+keywords: gen_e_field_direction(0, 1, 2, -0.0025, 0.0025, 7, cartesian, linear) update_old_chk(zero) basis_set(all) read_geom() new_kw
+automatically_update_kw
+
+***kw_e_field_calc***
+#P M062X
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=check density=current ChkBasis guess=(read) IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(Conver=11,MaxCycles=300) Integral(Grid=fine,Acc2E=14)
+IOp(3/14=-6) polar
+***kw_e_field_calc***
+
+***kw_basis_set***
+B N Li H 0
+6-31+G(d)
+****
+***kw_basis_set***
+
+***start_gaussian_file***
+%nproc=8
+%mem=24Gb
+%oldchk=
+%chk=M062X_101.chk
+#P M062X/gen
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=nocrowd density=current IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(XQC,Conver=11,MaxCycles=300) Integral(Grid=fine,Acc2E=14)
+IOp(3/33=5) polar
+
+Title Example4
+Cartesian Coordinates. Specified direction. Referencing all zero
+Keywords Automatically Updated
+
+0 2
+@/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Create_Input_Files/Example4/geometry.txt
+```
+
+</details>  
+
+**update_old_chk(zero)** - All files, except the 0 field, are reading oldchk file from the file with 0 field. <br>
+**basis_set(all)** - Basis set is added to all files. <br>
+**automatically_update_kw** - This keyword is updating keywords to the files, to match the needed specified options. The reader is encouraged to explore the ```lib_bnnt-3_M062X_Example_4_WARNINGS_log.txt``` file, in order to check which keywords were added. <br> <br>
+
+Also, the reader can see an example of generation of files in an arbitrary direction.  
+ 
+</details> 
+
 
 
 
