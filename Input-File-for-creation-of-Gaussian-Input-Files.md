@@ -362,6 +362,8 @@ Spherical Coordinates. Z direction. Referencing all chk to n-1
 ```
 </details>
 
+Input file: lib_bnnt-3_M062X_Example_2.txt <br> <br>
+
 This example is identical to Example 1, but here we use the spherical coordinate to indicate the coordinates. The coordinates are specified as      
 (r, theta, phi) which denote radial distance, inclination (or elevation), and azimuth, respectively. <br>
 θ the angle measured away from the +Z axis <br>
@@ -419,6 +421,8 @@ Cylindrical Coordinates  Coordinates. Z direction. Not using fchk
 
 </details> 
 
+Input File: lib_bnnt-3_M062X_Example_3.txt <br> <br>
+
 This example is similar to Example 1 and 2, but here we use cylindrical coordinates. The coordinates are specified as (ρ, φ, z) and are defined as: <br> <br> 
 
 The radial distance ρ is the Euclidean distance from the z-axis to the point P. <br> 
@@ -474,6 +478,8 @@ Keywords Automatically Updated
 ```
 
 </details>  
+
+Input File: lib_bnnt-3_M062X_Example_4.txt <br> <br>
 
 **update_old_chk(zero)** - All files, except the 0 field, are reading oldchk file from the file with 0 field. <br>
 **basis_set(all)** - Basis set is added to all files. <br>
