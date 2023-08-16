@@ -489,6 +489,106 @@ Also, the reader can see an example of generation of files in an arbitrary direc
  
 </details> 
 
+<details> 
+<summary> <b> Example 5. Doing an asymmetric range. Important usage of Automatically_Update_Keywords. </b> </summary> 
 
+<details> 
+<summary> <b> Example 5 </b> </summary> 
+
+```
+keywords: gen_e_field_direction(0, 0, 1, 0.0005, 0.0025, 5, cartesian, linear) update_old_chk(n-1) basis_set(lib_bnnt-3_M062X_Example_5_Z+0.000500.com) read_geom()
+automatically_update_kw
+
+***kw_basis_set***
+B N Li H 0
+6-31+G(d)
+****
+***kw_basis_set***
+
+***start_gaussian_file***
+%nproc=8
+%mem=24Gb
+%oldchk=
+%chk=M062X_101.chk
+#P M062X
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+density=current IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(Conver=11,MaxCycles=300) Integral(Grid=fine,Acc2E=14)
+IOp(3/14=-6) polar
+
+Title Example5
+Cartesian Coordinates. Z direction. Assymetrical Range.  Referencing n-1
+Keywords Automatically Updated. Using only keywords in Gaussian Section. No new_kw keyword.
+Usage of Automatically_update_keywords is vital here.
+
+0 2
+@/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Create_Input_Files/Example5/geometry.txt
+
+
+
+```
+
+</details> 
+
+Input file: lib_bnnt-3_M062X_Example_5.txt <br> <br> 
+
+This example is used to produce an asymmetric range. All the keywords are specified only in the Gaussian part, therefore we do not need the new_kw keyword. Also, it is important to not use the geom=check or similar keywords, because otherwise the geometry will not be introduced. Because we use ```update_old_chk(n-1)``` we need specific  Gaussian keywords to be reading the oldchk file, therefore, it is vital to use here the ```automatically_update_kw```, because otherwise Gaussian will give error. Unfortunately, for this case we need to indicate manually the name of the file where we add basis set, ```basis_set(lib_bnnt-3_M062X_Example_5_Z+0.000500.com)```. Or we could add basis set to all files. 
+
+</details> 
+
+<details> 
+<summary> <b> Example 6. Using zip keyword </b> </summary> 
+<details> 
+<summary><b> Example 6 </summary> </b>
+
+```
+keywords: gen_e_field_direction(0, 0, 1, -0.0025, 0.0025, 0.0005, cartesian, step) update_old_chk(n-1) basis_set(origin) read_geom() new_kw
+automatically_update_kw
+zip((density=current, delete), (XQC, QC))
+
+***kw_e_field_calc***
+#P M062X
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=check density=current ChkBasis guess=(read) IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(Conver=11,MaxCycles=300) Integral(Grid=fine,Acc2E=14)
+IOp(3/14=-6) polar
+***kw_e_field_calc***
+
+***kw_basis_set***
+B N Li H 0
+6-31+G(d)
+****
+***kw_basis_set***
+
+***start_gaussian_file***
+%nproc=8
+%mem=24Gb
+%oldchk=
+%chk=M062X_101.chk
+#P M062X/gen
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=nocrowd density=current IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(XQC,Conver=11,MaxCycles=300) Integral(Grid=fine,Acc2E=14)
+IOp(3/33=5) polar
+
+Title Example1
+Cartesian Coordinates. Z direction. Referencing all chk to n-1
+
+0 2
+@/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Create_Input_Files/Example6/Example6/geometry.txt
+```
+
+</details> 
+ 
+Input File: lib_bnnt-3_M062X_Example_6.txt in Folder Example 6. <br> <br>
+
+Here we have Example 1, with the zip keyword added ```zip((density=current, delete), (XQC, QC))```. This keyword is allowing us to change keywords, and make new folders with changed keywords. This keyword is making folders with all possible combinations of keywords. So first we will be varying the ```density=current``` keyword, we want to delete it, and we want to change the ```XQC``` keyword to ```QC```. Therefore we will have 2\*2 = 4 combinations, and this keyword will make 4 folders. It is important to respect the format of options for this keyword, and to write the words exactly how they are in the keyword section. **IMPORTANT**, we will always put first all the deletions, and then changing of keywords. <br> <br>
+
+In rest, the example is identical to Example 1. 
+ 
+</details> 
 
 
