@@ -20,7 +20,7 @@ When in Python, type the following:
 >>>import numpy as np 
 >>>import donostia_girona as dg 
 >>>path = "path/to/your/file" 
->>>read_calc_deriv_file(path)
+>>>read_input_file(path)
 ```
 To exit Python type:
 ```python 
@@ -89,21 +89,21 @@ An example of the file is presented above.
 There are 3 main parts of the file 
 
 1. Keywords 
-2. Additional input to the keywords 
-3. Gaussian input file (with minor changes which are related to the keywords introduced in section 1. 
+2. Additional input for the keywords 
+3. Usual Gaussian input file (with minor changes which are related to the keywords introduced in section 1)
 
 ## <b> 1. Keyword Section </b>
 
-The file starts with no blank lines. <br> 
+The file starts without blank lines. <br> 
 After the ```keywords: ``` string. We write all the needed keywords in the following format ```keywords: keyword1(option1=(), option2=()), keyword2(option1=(), option2=(), ...)```
 
 Keywords can be specified in multiple lines. The keyword section ends with a blank line. 
 
-The keywords can be separated by spaces(" "), or comma and a space (", "). The list of all available keywords is provided in a section further. 
+The keywords can be separated by spaces(" "), or comma and a space (", "), or a come (","). The list of all available keywords is provided in a section further. 
 
-## <b> 2. Additional input to the keywords. </b> 
+## <b> 2. Additional input for the keywords. </b> 
 
-Some keywords might require using additional input data. For example, it is possible to specify a different set of keywords for the files which have electric field. This is done with the following structure:
+Some keywords might require using additional input data. For example, it is possible to specify a different set of keywords for the files which have electric field. This is done using the following structure:
 
 ```
 ***kw_e_field_calc***
@@ -112,21 +112,23 @@ new_keyword_line_2
 ***kw_e_field_calc***
 ```
 
-The block starts with a specific word, for example for electric fields it is ```kw_e_field_calc```. And enclosed in this block, the new input is specified. If any keyword requires additional info, it will be specified in the description of this keyword. Also, do not forget to add the ```new_kw``` keyword, if new keywords are being specified. 
+The block starts with a specific word, for example for electric fields it is ```kw_e_field_calc```. And enclosed in this block, the new input is specified. If any keyword requires additional info, it will be specified in the description of this keyword. Also, do not forget to add the ```new_kw``` keyword, if new Gaussian keywords are being specified. 
 
 ## 3. Gaussian Input File 
 
 After the first two sections are completed. We need to write ```***start_gaussian_file***```, and the structure of the file is identical to the one which is to be submitted to Gaussian. 
 
-**Important Things to keep in mind/Differences from the format for submitting a job to Gaussian**
+**Important Things to keep in mind/Differences from the format of a Gaussian input file**
 
 * The keywords specified in the Gaussian Section will be used for the file with (0, 0, 0) electric field. If it is specified by keywords at the start of the file, a different set of gaussian keywords can be specified. 
 
-* If it is desired to use old checkpoint files for files with electric field, but not to use checkpoint file for the file with 0 field, then we use the line ```%oldchk=``` to reserve this line for writing the oldchk files. This line will be deleted for the files which do not use an oldchk file. 
+* If it is desired to use old checkpoint files for files with electric field, but to not use checkpoint file for the file with 0 field, then we use the line ```%oldchk=``` to reserve this line for writing the oldchk files. This line will be deleted for the files which do not use an oldchk file. 
 
 * If the ```read_geom``` keyword is specified, than instead of writing the Geometry Coordinates we specify the absolute path to the geometry coordinates in the following format ```@absolute/path/to/geometry```
 
-* Name of all resulting files will derive from the naming of the submitted file. 
+* Name of all resulting files will derive from the name of input file. 
+
+* When writing Gaussian keywords, it is important to always write the method in the first line, and all other keywords on next lines. Otherwise there might be errors. 
 
 
 # Keywords 
@@ -139,22 +141,22 @@ In the following table is a general description of the keywords. A detailed desc
 
 |Keyword Name | Options | General <br> Description |
 |-------------|--------|-------------|
-|gen_e_field_direction| c1, c2, c3, start, finish, step <br> type_coordinates, type_space | __Use of all parameters is mandatory__ <br> __c1__, __c2__, __c3__ - Coordinates of the direction <br> __start__, __finish__, __step__ - Characteristics of the interval where field will be varied <br> __type_coordinates__ - Type in which coordinate system c1, c2, c3 are given <br> Possible options _cartesian_, _spherical_, _cylindrical_ <br> __type_space__ - Type in which the space is provided <br> Possible options are _linear_, _step_, _log_|
-|new_kw| None | This will tell the the program to look for new keywords, in case when some methods require change of keywords for some files. (Ex. gen_e_field_direction) <br> For each method the needed keywords will be in the separate block (see detailed description).| 
-|update_old_chk| n-1, zero, *file_name* | This keyword will update old checkpoints in all created files. <br> __n-1__ - Files will be referencing the file which has the previous values of  electric field. For example, value (-5, 0, 0) will be referencing (-4, 0, 0), which will be referencing (-3, 0, 0) and so on until it reaches (0, 0, 0) value. oldchk file for the file without electric field will not be updated. <br> __zero__ - All files will be referencing file with (0,0,0) electric field| __*file_name*__ - This option will use as a reference the file indicated in the options. Whole name of the file as you wish to use it in Gaussian needs to be used. <br> This is for the cases when a certain file is to be referenced, or when some of previous methods give error. | 
-|basis_set| origin, all, *file_name* | This keyword will introduce the desired basis set in the input files. It will automatically add "/gen" to the first line of keywords if this option has not been specified by the user. <br> __origin__ - This keyword will add basis set only to file with (0, 0, 0) electric field. <br> __all__ - This keyword will add basis set to all files <br> __*file_name*__ - This keyword will add basis set to the file whose name is specified. The full name of the file needs to be specified. This is for the case when we add basis set for a certain file, or when previous options give an error.| 
-|change_kw| (word_to_change, *list_of_words) <br> (word_to_delete, delete)| This keyword will change a keyword in the input file, with a word from the list of words. A new folder with the new file inputs will be created. An arbitrary number of changes can be added <br> Using delete as the desired word to change, will delete the desired keyword from the list of keywords. Full name of the keyword needs to be provided|
-|read_geom| None | This keyword will tell the program to look for the geometry at the location specified after the "@" sign. Full path for the keyword is to be provided. The geometry will not be added to the files where in gaussian keywords is a specification which implies reading keyword from a fchk file.|
+|gen_e_field_direction| c1, c2, c3, start, finish, step <br> type_coordinates, type_space | __Use of all parameters is mandatory__ <br> __c1__, __c2__, __c3__ - Coordinates of the direction <br> __start__, __finish__, __step__ - Specifying a range for electric field <br> __type_coordinates__ - Type in which coordinates c1, c2, c3 are given <br> Possible options _cartesian_, _spherical_, _cylindrical_ <br> __type_space__ - Specifying how the points in the given range will be generated  <br> Possible options are _linear_, _step_, _log_|
+|new_kw| None | This will tell the the program to look for new keywords, for the cases when some methods require change of keywords for some files. (Ex. gen_e_field_direction) <br> For each method the needed keywords will be specified in a separate block (see detailed description).| 
+|update_old_chk| n-1, zero, *file_name* | This keyword will update old checkpoint files in all created files. <br> __n-1__ - Files will be referencing the file which has the previous values of electric field. For example, value (-5, 0, 0) will be referencing (-4, 0, 0), which will be referencing (-3, 0, 0) and so on until it reaches (0, 0, 0) value. oldchk file for the file without electric field will not be updated. <br> __zero__ - All files will be referencing file with (0,0,0) electric field| __*file_name*__ - This option will use as a reference the file indicated in the options. Whole name of the file as you wish to use it in Gaussian needs to be used. <br> This is for the cases when a certain file is to be referenced, or when some of previous methods give error. | 
+|basis_set| origin, all, *file_name* | This keyword will introduce the desired basis set in the input files. It will automatically add "/gen" to the first line of keywords if this option has not been specified by the user. <br> __origin__ - This keyword will add basis set only to file with (0, 0, 0) electric field. It can be used together with _ update_old_chk_ in order to be reading the basis set from other files.  <br> __all__ - This keyword will add basis set to all files <br> __*file_name*__ - This keyword will add basis set to the file whose name is specified. The full name of the file needs to be specified. This is for the case when we want to add basis set for a certain file, or when previous options give an error.| 
+|change_kw| (word_to_change, *list_of_words) <br> (word_to_delete, delete)| This keyword will change a keyword in the input file, with a word from the list of words. A new folder with the new files will be created. An arbitrary number of changes can be added <br> Using delete as word to change, will delete the desired keyword from the list of keywords. The keywords need to be identical to what is inside the Gaussian File|
+|read_geom| None | This keyword will tell the program to look for the geometry at the location specified after the "@" sign. Full path for the geometry is to be provided. The geometry will not be added to the files where there are Gaussian keywords which do not allow for presence of a geometry|
 |zip()|((original_kw0, delete), (original_kw1, replacement_kw1, replacement_kw2, ...), (original_kw2, replacement_kw1, replacement_kw2, ...), ... ) | This keyword will tell the program, to find the Gaussian keywords specified as options (_original_kw1, original_kw2, ..._ ), and it will replace them iteratively with replacement_kw. This function will make all possible combinations of keywords. <br> <b> Attention </b> Use first the keywords that you desire to delete, and then all other replacement options.| 
+|automatically_update_kw| None| This keyword will automatically check for the presence for some keywords that are required by some methods, and it will add them if they are not present. Also, it is checking for some cases when without some specific keyword the Gaussian crashes. More detailed description is provided in the next paragraph.|
 
 ## Detailed Description of the keywords 
 
 <details>
-<summary><b> General Information About The Function </b> </summary> 
+<summary><b> General Information About The Code </b> </summary> 
 <br>
-The script will automatically check if for important keywords for certain methods, and if the user forgot to introduce them, then the keyword will be updated automatically. <br> <br>
 
-The script will automatically check for the presence of consecutive empty lines. If in the file will be detected two or more consecutive lines, they will be deleted and only one empty line will remain. 
+The program will automatically check for the presence of consecutive empty lines. If in the file will be detected two or more consecutive lines, they will be deleted and only one empty line will remain. 
 </details>
 
 <details> 
@@ -163,20 +165,20 @@ The script will automatically check for the presence of consecutive empty lines.
 This keyword will produce Gaussian input files which will have varying magnitude of electric field in a specified direction. 
 
 __c1, c2, c3__ - <br>
-__In cartesian coordinate system__, x, y, z. This coordinates will specify a direction of electric field which will be the same as direction for the vector pointing from origin to c1, c2, c3. <br>
+__In cartesian coordinate system__, x, y, z. These coordinates will specify a direction for electric field which will be the same as direction for the vector pointing from origin to c1, c2, c3. <br>
 __In spherical coordinate system__, r, $\theta$, $\phi$, which represent radial distance, inclination, and azimuth, respectively. <br>
-__In cylindrical coordinate system__, r, $\phi$, h, which represent radial distance, azimuth, and height, respectively. <br> <br>
+__In cylindrical coordinate system__, r, $\phi$, h, which represent Euclidean distance from the z-axis to the point, azimuth, and height, respectively. <br> <br>
 
-__start, stop, finish__ -<br> This shows in which range we vary module of electric field. So we can specify having an electric field on (1, 1, 0) direction , and interval being a step interval [-5, 5, 1], will generate values where $\sqrt{{(E_x)^2 + (E_y)^2 + (E_z)^2}} = 5$, $\sqrt{{(E_x)^2 + (E_y)^2 + (E_z)^2}} = 4$, etc. For negative values of the amplitude the direction of the E field is reversed. 
+__start, stop, finish__ -<br> This shows in which range we vary module of electric field. For example, we can specify an electric field on (1, 1, 0) direction, and interval being a step interval [-5, 5, 1], it will generate values where $\sqrt{{(E_x)^2 + (E_y)^2 + (E_z)^2}} = 5$, $\sqrt{{(E_x)^2 + (E_y)^2 + (E_z)^2}} = 4$, etc. For negative values of the amplitude the direction of the E field is reversed. <br> 
 
 __type_space__ - <br>
-The resulting points will be the values of the amplitude of the electric field in the specified direction. <br>
+Specifies the way in which points for the module of electric field are generated. <br>
 __linear__ - This will generate a space which will have n points equally spaced between start and finish. For example, [-5, 5, 20], will generate values of [-5, -4.5, -4, -3.5 ..., 4.5, 5]. <br> 
 __step__ - This will generate a space which will have all points separated by a specified amount, from start to finish. For example, [-5, 5, 1], will generate values of [-5, -4, -3, ..., 2, 3, 4, 5]. All points are separated by the value of 1. <br>
 __log__ - This will generate a log10 space which will have all points separated logarithmically. For example, the sequence [10, 10000, 4], will generate values of [10, 100, 1000, 10000].<br> __Attention, this type of space has not yet been verified for possible errors and bugs!__ <br> <br> 
 
-In case when different keywords are wanted with the files generated by this keyword, this keywords will be indicated in a separate block, before the section ```***start_gaussian_file***``` <br>
-Example of the block 
+In case when different Gaussian keywords are wanted with the files generated by this keyword, these new set of Gaussian keywords will be indicated in a separate block, before the section ```***start_gaussian_file***``` <br>
+Example of the block:
 
 ```
 ***kw_e_field_calc***
@@ -187,7 +189,7 @@ new_kw_line_2
 new_kw_line_n
 ***kw_e_field_calc***
 ``` 
-Obligatory, a ```new_kw``` keyword needs to be added to read the keywords
+Obligatory, a ```new_kw``` keyword needs to be added to the start of the file, in order for the program to be able to read the new set of Gaussian keywords. 
 </details> 
 
 <details> 
@@ -197,7 +199,7 @@ Obligatory, a ```new_kw``` keyword needs to be added to read the keywords
 **all** - This option will add basis set for all files. <br>
 **file_name** This option will add basis set for the file whose name is specified. <br> 
 <br><br>
-Basis set set to be introduced in the files needs to be specified in a separate block, before the ```***start_gaussian_file``` section. 
+Basis set to be introduced in the files needs to be specified in a separate block, before the ```***start_gaussian_file``` section. 
 
 ```
 ***kw_basis_set***
@@ -244,6 +246,11 @@ Where we have "...", the keyword was deleted. So, in total we have 2\*3\*2 = 12 
 <br> 
 This keyword, will be changing the occurrence of the desired keyword in all specified sets of keywords, and in all lines, not only once. 
 </details>
+</details>
+
+<details>
+<summary> <b> automatically_update_kw </b> </summary> 
+
 </details>
 
 # Examples 
