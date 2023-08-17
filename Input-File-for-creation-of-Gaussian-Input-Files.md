@@ -251,11 +251,16 @@ This keyword, will be changing the occurrence of the desired keyword in all spec
 <details>
 <summary> <b> automatically_update_kw </b> </summary> 
 
+This keyword will do the automatic check of keywords, and if some keywords are missing, it will add them automatically. 
+
+* It will automatically check and add ```IOp(3/14=-6)```for the functions which imply electric field calculation. 
+* For the files which read oldchk files, it will automatically check for and add ```ChkBasis, geom=check, guess=(read), GFInput```
+* It will add ```NoXCTest``` kw for the case where it is needed. If we don't have the keyword CPHF(grid=) for the cases where the grid is grid=(fine,sg1grid) we have to add the string (NoXCTest). So, the keyword Integral(Grid=sg1grid,Acc2E=14) should look like Integral(Grid=sg1grid,NoXCTest,Acc2E=14 and the same for grid=fine. Otherwise the Gaussian is crashing. 
 </details>
 
 # Examples 
 
-A few examples are presented in the folder Examples/Create_Input_Files/ . All of them are presented with the input file for the algorithm, and all the resulting files and folders. 
+A few examples are presented in the folder Examples/Create_Input_Files/ . All of them are presented with the input file for the code, and all the resulting files and folders. 
 
 <details> 
 <summary> <b> Example 1. Generating files. Cartesian Coordinates. Oldchk n-1 </b> </summary> 
@@ -313,12 +318,12 @@ $ python "/Users/petrumilev/Documents/projects_python/project_girona_donostia/si
 
 <br> 
 
-In this example we generate Gaussian input files, with electric field ranging from -0.0025 to 0.0025, with a step of 0.005. The electric field is pointing in the Z direction. In total 11 input files are created. The reader can observe that keywords for the 0 field and for all other files are different. <br> <br>
-**update_old_chk(n-1)** keyword tells the program to use for oldchk file, the file with the previous value of the electric field. I.e., the file with 0.0005, will be taking oldchk from 0; 0.0010, will be taking oldchk from 0.0005; -0.0010, will be taking oldchk from -0.0005, and so on. The file with the zero field is not using the oldchk file, because in the input file, at line 22 ```%oldchk=``` we left it blank. If we wrote there any file name, then the file with 0 electric field would be using that name for the oldchk. <br> <br>
-**basis_set(origin)** tells the program that we will specify the basis set for the (0, 0, 0). (and for all other files the basis set will be read from the oldchk) <br> 
+In this example we generate Gaussian input files with electric field ranging from -0.0025 to 0.0025, with a step of 0.005. The electric field is pointing in the Z direction. In total 11 input files are created. The reader can observe that keywords for the 0 field file and for all other files are different. <br> <br>
+**update_old_chk(n-1)** keyword tells the program to use for oldchk file, the file with the previous value of the electric field. I.e., the file with 0.0005, will be taking oldchk from 0.0000; 0.0010, will be taking oldchk from 0.0005; -0.0010, will be taking oldchk from -0.0005, and so on. The file with the zero field is not using the oldchk file, because in the input file, at line 22 ```%oldchk=``` we left it blank. If we wrote there any file name, then the file with 0 electric field would be using that name for the oldchk. <br> <br>
+**basis_set(origin)** tells the program that we will specify the basis set for the file with 0 electric field. (and for all other files the basis set will be read from the oldchk) <br> 
 **new_kw** keyword tells the program that we want to use new keyword for the files with electric field different from 0. <br> 
-**read_geom()** keyword tell the program to read the geometry from the specified path at ```@```. Because we used ```update_old_chk(n-1)``` keyword, the program will not write the geometry to all other files except the origin (0, 0, 0, e field), and will update the keywords for all other files to be able to read the geometry. 
-**automatically_update_kw** does the automatic update of the gaussian keywords. It will check that there are special keywords for different methods, and that keywords needed to read the geometry are introduced (and many other check that are either already implemented, or will be done in the future).  <br> <br>
+**read_geom()** keyword tell the program to read the geometry from the specified path at ```@```. Because we used ```update_old_chk(n-1)``` keyword, the program will not write the geometry to all other files except the origin (0, 0, 0), and will update the keywords for all other files to be able to read the geometry. 
+**automatically_update_kw** does the automatic update of the Gaussian keywords. It will check that there are special keywords which are required by special methods, and that keywords needed to read the geometry are introduced.  <br> <br>
 
 The user in encouraged to check the files in the folder and see the differences between the file with 0 field, and all other files.  
 </details> 
@@ -371,15 +376,15 @@ Spherical Coordinates. Z direction. Referencing all chk to n-1
 
 Input file: lib_bnnt-3_M062X_Example_2.txt <br> <br>
 
-This example is identical to Example 1, but here we use the spherical coordinate to indicate the coordinates. The coordinates are specified as      
+This example is identical to Example 1, but here we use the spherical coordinates. The coordinates are specified as      
 (r, theta, phi) which denote radial distance, inclination (or elevation), and azimuth, respectively. <br>
 θ the angle measured away from the +Z axis <br>
 φ has a range of 360° <br>
 θ has a range of 180°, running from 0° to 180° <br> <br>
 
-Here we used (0, 0, 90). The value of r is not important, because it will be rescaled later to have the values of desired e-field. <br>
-Also, when generating data, ```gen_e_field_direction(0, 0, 1, -0.0025, 0.0025, 11, cartesian, linear)```, was used. Compared to example 1, where we used step 0.0005, here we will generate 11 equally spaced points on the interval, and the reader can see that the files will be identical to the ones generated in Example 1. 
-To understand the usage of other keywords, please read Example1. 
+Here we used (0, 0, 90). The value of r is not important, because it will be rescaled later to have values which we specified for the electric field. <br>
+Also, when generating data, ```gen_e_field_direction(0, 0, 1, -0.0025, 0.0025, 11, cartesian, linear)```, was used. Compared to example 1, where we used step 0.0005, here we will generate 11 equally spaced points on the interval, and the reader can see that the files will be identical to the ones generated in Example 1. <br> 
+To understand the meaning of other keywords, please read Example1. 
 
 </details> 
 
@@ -428,15 +433,15 @@ Cylindrical Coordinates  Coordinates. Z direction. Not using fchk
 
 </details> 
 
-Input File: lib_bnnt-3_M062X_Example_3.txt <br> <br>
+Input File: lib_bnnt-3_M062X_Example_3.txt <br>
 
-This example is similar to Example 1 and 2, but here we use cylindrical coordinates. The coordinates are specified as (ρ, φ, z) and are defined as: <br> <br> 
+This example is similar to Example 1 and 2, but here we use cylindrical coordinates. The coordinates are specified as (ρ, φ, z) and are defined as: <br> 
 
 The radial distance ρ is the Euclidean distance from the z-axis to the point P. <br> 
 The azimuth φ is the angle between the reference direction on the chosen plane and the line from the origin to the projection of P on the plane. <br> 
 The axial coordinate or height z is the signed distance from the chosen plane to the point P. <br> 
 
-So the used coordinates are (0, 0, 1). The value of h here is not important because it will be rescaled later to match the specified e-fields. Also the reader can see that we are not using checkpoints in this example. To understand the usage of other keywords, please read Example1.
+Used coordinates are (0, 0, 1). The value of h here is not important because it will be rescaled later to match the specified e-fields values. Also the reader can see that we are not using checkpoints in this example. To understand the usage of other keywords, please read Example1.
 </details> 
 
 <details> 
@@ -490,9 +495,9 @@ Input File: lib_bnnt-3_M062X_Example_4.txt <br> <br>
 
 **update_old_chk(zero)** - All files, except the 0 field, are reading oldchk file from the file with 0 field. <br>
 **basis_set(all)** - Basis set is added to all files. <br>
-**automatically_update_kw** - This keyword is updating keywords to the files, to match the needed specified options. The reader is encouraged to explore the ```lib_bnnt-3_M062X_Example_4_WARNINGS_log.txt``` file, in order to check which keywords were added. <br> <br>
+**automatically_update_kw** - This keyword is updating Gaussian keywords to the files. The reader is encouraged to explore the ```lib_bnnt-3_M062X_Example_4_WARNINGS_log.txt``` file, in order to check which keywords were added. <br> <br>
 
-Also, the reader can see an example of generation of files in an arbitrary direction.  
+Also, in this example is represented generation of files in an arbitrary direction.  
  
 </details> 
 
@@ -538,9 +543,9 @@ Usage of Automatically_update_keywords is vital here.
 
 </details> 
 
-Input file: lib_bnnt-3_M062X_Example_5.txt <br> <br> 
+Input file: lib_bnnt-3_M062X_Example_5.txt <br> 
 
-This example is used to produce an asymmetric range. All the keywords are specified only in the Gaussian part, therefore we do not need the new_kw keyword. Also, it is important to not use the geom=check or similar keywords, because otherwise the geometry will not be introduced. Because we use ```update_old_chk(n-1)``` we need specific  Gaussian keywords to be reading the oldchk file, therefore, it is vital to use here the ```automatically_update_kw```, because otherwise Gaussian will give error. Unfortunately, for this case we need to indicate manually the name of the file where we add basis set, ```basis_set(lib_bnnt-3_M062X_Example_5_Z+0.000500.com)```. Or we could add basis set to all files. 
+This example is used to produce an asymmetric range. All the keywords are specified only in the Gaussian part, therefore we do not need the ```new_kw``` keyword. Also, it is important to not use the ```geom=check``` or similar keywords, because otherwise the geometry will not be introduced. Because we use ```update_old_chk(n-1)``` we need specific  Gaussian keywords to be reading the oldchk file, therefore, it is vital to use here the ```automatically_update_kw```, because otherwise Gaussian will give error. <br> Unfortunately, for this case we need to indicate manually the name of the file where we add basis set, ```basis_set(lib_bnnt-3_M062X_Example_5_Z+0.000500.com)```. Or we could add basis set to all files. 
 
 </details> 
 
@@ -590,9 +595,9 @@ Cartesian Coordinates. Z direction. Referencing all chk to n-1
 
 </details> 
  
-Input File: lib_bnnt-3_M062X_Example_6.txt in Folder Example 6. <br> <br>
+Input File: lib_bnnt-3_M062X_Example_6.txt in Folder Example 6. <br> 
 
-Here we have Example 1, with the zip keyword added ```zip((density=current, delete), (XQC, QC))```. This keyword is allowing us to change keywords, and make new folders with changed keywords. This keyword is making folders with all possible combinations of keywords. So first we will be varying the ```density=current``` keyword, we want to delete it, and we want to change the ```XQC``` keyword to ```QC```. Therefore we will have 2\*2 = 4 combinations, and this keyword will make 4 folders. It is important to respect the format of options for this keyword, and to write the words exactly how they are in the keyword section. **IMPORTANT**, we will always put first all the deletions, and then changing of keywords. <br> <br>
+Here we have Example 1, with the zip keyword added ```zip((density=current, delete), (XQC, QC))```. This keyword is allowing us to change keywords, and make new folders with changed keywords. This keyword is making folders with all possible combinations of keywords. <br> <br> First we will be varying the ```density=current``` keyword, we want to delete it, and we want to change the ```XQC``` keyword to ```QC```. Therefore we will have 2\*2 = 4 combinations, and this keyword will make 4 folders. It is important to respect the format of options for this keyword, and to write the words exactly how they are in the keyword section. **IMPORTANT**, we will always put at first all the deletions, and then changing of keywords. <br> <br>
 
 In rest, the example is identical to Example 1. 
  
