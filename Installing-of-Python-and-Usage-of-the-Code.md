@@ -55,4 +55,21 @@ All file names and types of calculations are submitted in double commas ("").
 
 ## Running from Python 
 
-All these codes, and many other functions will also be available as a library which user will be able to import and use it in Python. 
+First we need to install the package:
+
+```terminal
+$ python pip install girona_donostia
+```
+
+and then it can be used directly from Python or Jupyter Notebook 
+
+```python
+import numpy as np
+import girona_donostia as gd
+
+path_to_input_create_files = "path_to_file"                       #Absolute path to file 
+path_to_input_calculate_derivatives = "path_to_file"              #Absolute path to file
+
+gd.read_input_file(path_to_input_create_files)                    #Function which is creating Gaussian Input Files from the input file
+gd.read_calc_deriv_file(path_to_input_calculate_derivative)       #Function which is calculating derivatives from the input file
+``` 
