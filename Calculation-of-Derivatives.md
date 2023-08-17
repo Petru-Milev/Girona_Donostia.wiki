@@ -349,9 +349,9 @@ The file can be either obtained from extracting data or a file with information 
 </details>
 
 <details> 
-<summary> <b> Test Derivatives </b> <summary> 
+<summary> <b> Test Derivatives </b> </summary> 
 
-In this folder are presented values for sin, cos, and exp, functions, and their derivatives. The values of derivatives can be compared with the analytical values for the functions. 
+In Examples/Derivatives/Test_Derivatives are presented values for sin, cos, and exp, functions, and their derivatives. The values of derivatives can be compared with the analytical values for the functions. 
 
 </details> 
 
