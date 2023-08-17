@@ -5,7 +5,7 @@ This library allows to create a wide range of input files using a template file 
 
 To use this package, the user needs to create an input file (or modify one taken from the list of examples), and submit it to this package. How to use this package , creation of input files, and all the implemented functions, possibilities and formulas is discussed in the wiki pages presented in the next paragraph.  
 
-Author: Petru Milev 
+Author: Petru Milev <br> 
 Email: petia.md36@gmail.com
 
 # Links 
