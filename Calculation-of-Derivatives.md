@@ -1,5 +1,5 @@
 # General Information 
-This section will explain how use this package to calculate numerical derivatives from a folder with fchk files or from a a file with data presented in .csv extension.
+This section will explain how use this program to calculate numerical derivatives from a folder with fchk files or from a a file with data presented in .csv extension.
 
 # Running the file
 
@@ -206,7 +206,7 @@ path_to_save=/Users/petrumilev/Documents/projects_python/project_girona_donostia
 
 <br> 
 Input: Example1.txt <br> 
-Output: data_from_folder_Example1.txt, Example1.csv, Example1_WARNINGS_log.txt 
+Output: data_from_folder_Example1.txt, Example1.csv, Example1_WARNINGS_log.txt <br> 
 
 This example presents an output for extracting data from fchk files in a folder, and created the following files: <br>
 1. data_from_folder_Example1.txt - which contains only data from the files in the folder, for the directions specified by the user. 
@@ -259,7 +259,7 @@ path_to_save=/Users/petrumilev/Documents/projects_python/project_girona_donostia
 
 <br> 
 Input: Example2.txt, data.csv <br> 
-Output: Example2.csv, Example2_WARNINGS_log.txt 
+Output: Example2.csv, Example2_WARNINGS_log.txt <br> 
 
 This example presents the possibility of extracting data from any desired file. <br> 
 The file can be either obtained from extracting data or a file with information of user: <br>
@@ -269,7 +269,7 @@ The file can be either obtained from extracting data or a file with information 
 
 <br>
 In this example, we compute multiple different derivatives without using the variables to loop over. The reader can how to calculate multiple different derivatives. <br> 
-The read_data(delimiter=",", header) keyword tell the program that it needs to read data from a file, that data is separated by comma, and that his file has a header (in further examples we will see an example of the data without a header). <br> 
+The read_data(delimiter=",", header) keyword tell the program that it needs to read data from a file, that data is separated by comma, and that this file has a header (in further examples we will see an example of the data without a header). <br> 
 Delimiter can be changed to any desired delimiter, it can be a space, a semicolon, slashes, or any separator that is used in the user's file. 
 
 </details>
@@ -298,15 +298,11 @@ path_to_save=/Users/petrumilev/Documents/projects_python/project_girona_donostia
 
 </details>
 
-
-<br> 
 Input: Example3.txt, data_skiprows10.csv <br> 
-Output: Example3.csv, Example3_WARNINGS_log.txt 
-
-<br>
-
+Output: Example3.csv, Example3_WARNINGS_log.txt <br> 
+<br> 
 This example presents the possibility of extracting data from any desired file. <br> 
-The difference from the Example two, is the use of the ```skiprows``` keyword. The reader can check the data_skiprows10.csv file, and see that the file starts with 10 lines of text, which need to be skipped, and the data will be read after these lines. The use of ```header``` keyword, tell the program that first line after the ten text rows, is header of the part of file with data. <br>
+The difference from the Example 2, is the use of the ```skiprows``` keyword. The reader can check the data_skiprows10.csv file, and see that the file starts with 10 lines of text, which need to be skipped, and the data will be read after these lines. The use of ```header``` keyword, tell the program that first line after the ten text rows, is header of the part of file with data. <br>
 The file can be either obtained from extracting data or a file with information of user: <br>
 1. data_skiprows10.txt - a file chosen by the user 
 2. Example3.csv - which contains user data and the computed derivatives. 
@@ -338,16 +334,17 @@ path_to_save=/Users/petrumilev/Documents/projects_python/project_girona_donostia
 
 <br> 
 Input: Example4.txt, data_skiprows10_no_header.csv <br> 
-Output: Example4.csv, Example4_WARNINGS_log.txt 
+Output: Example4.csv, Example4_WARNINGS_log.txt <br> 
 
 <br>
 
 This example presents the possibility of extracting data from any desired file. <br> 
 The difference from the Example3, is the use of the ```skiprows``` keyword but the keyword ```header``` is not used. The reader can check the data_skiprows10.csv file, and see that the file starts with 10 lines of text, which need to be skipped, and the data will be read after these lines. The ```header``` keyword is not used, therefore the data will be read immediately after the 10 lines, and the header will be generated automatically a <br>
 The file can be either obtained from extracting data or a file with information of user: <br>
-1. data_skiprows10.txt - a file chosen by the user 
-2. Example3.csv - which contains user data and the computed derivatives. 
-3. Example3_WARNINGS_log.txt - a log file for all the warnings. So far, nothing is inside of it. 
+1. Example4.txt - Input file
+2. Example4.csv - which contains user data and the computed derivatives. 
+3. Example4_WARNINGS_log.txt - a log file for all the warnings. So far, nothing is inside of it. 
+4. data_skiprows10_no_header.csv - file with data 
 
 </details>
 
@@ -361,15 +358,17 @@ List of implemented derivatives is presented in the following table:
 |Order | Number of Points | Steps | Formulas| 
 |-------------|--------|-------------|----------|
 |1|3, 5 | Any desired | For 3 points  $$f_x = \frac{{-f_{i-step} + 0 \cdot f_{i+0} + f_{i+step}}}{{2 \cdot (h \cdot step)^1}}$$ <br> For 5 points $$f_x = \frac{{1 \cdot f_{i-2 \cdot step} - 8 \cdot f_{i-step} + 0 \cdot f_{i+0} + 8 \cdot f_{i+step} - 1 \cdot f_{i+2 \cdot step }}}{{12 \cdot (h \cdot step)^1}}$$| 
-|2|3, 5| Any desired | For 3 points $$f_{xx} = \frac{{1 \cdot f_{i-step} - 2 \cdot f_{i+0} + 1 \cdot f_{i+step}}}{{1 \cdot 1.0 \cdot h^2}}$$ For 5 points $$f_{xx} = \frac{{-1 \cdot f_{i-2 \cdot step} + 16 \cdot f_{i-step} - 30 \cdot f_{i+0} + 16 \cdot f_{i+step} - 1 \cdot f_{i+2 \cdot step}}}{{12 \cdot (h \cdot step)^2}}$$|
+|2|3, 5| Any desired | For 3 points $$f_{xx} = \frac{{1 \cdot f_{i-step} - 2 \cdot f_{i+0} + 1 \cdot f_{i+step}}}{{1 \cdot 1.0 \cdot (h \cdot step)^2}}$$ For 5 points $$f_{xx} = \frac{{-1 \cdot f_{i-2 \cdot step} + 16 \cdot f_{i-step} - 30 \cdot f_{i+0} + 16 \cdot f_{i+step} - 1 \cdot f_{i+2 \cdot step}}}{{12 \cdot (h \cdot step)^2}}$$|
 |3|5|Any desired | For 5 points $$f_{xxx} = \frac{{-1 \cdot f_{i-2 \cdot step} + 2 \cdot f_{i-step} + 0 \cdot f_{i+0} - 2 \cdot f_{i+step} + 1 \cdot f_{i+2 \cdot step }}}{{2 \cdot (h \cdot step)^3}}$$| 
 |4|5|Any desired | For 5 points $$f_{xxxx} = \frac{{1 \cdot f_{i-2 \cdot step} - 4 \cdot f_{i-step} + 6 \cdot f_{i+0} - 4 \cdot f_{i+step} + 1 \cdot f_{i + 2 \cdot step}}}{{1 \cdot (h \cdot step)^4}}$$|
 
+h - is the difference between two points on the grid. 
+step - distance between the points on our grid. Points on the grid, and the respective values of the function will be separated by the distance of step*h
 <br> 
 
 ## Adding new formulas 
 
-New formulas/point numbers can be added by request by writing to author, or the code can be changed manually. To add more computing points, we need to find one of the following functions in the ```functions for lybray.py```
+New formulas/point numbers can be added by request by writing to author, or the code can be changed manually. To add more computing points, we need to find one of the following functions in the ```functions for library.py```
 
 <details>
 <summary> <b> Functions for derivatives </b> </summary> 
