@@ -1,7 +1,7 @@
 # Installing Python 
 
 First of all, to use this code, the Python needs to be installed. <br> 
-Python can be installed either from [Python](https://www.python.org/) website, [Conda](https://docs.conda.io/en/latest/) package manager, or [Anaconda](https://www.anaconda.com/) package manager. Using Conda is recommended as it has all the needed packages (i.e., numpy, jupyter notebook, matplotlib and many others), and it is lightweight. In case of using pure Python, installation of NumPy, SciPy, matplotlib, pandas, and jupyter notebook will be required. <b> Attention !!! </b>, when asked during the installation, check the box for  adding Python to the PATH. 
+Python can be installed either from [Python](https://www.python.org/) website, [Conda](https://docs.conda.io/en/latest/) package manager, or [Anaconda](https://www.anaconda.com/) package manager. Using Anaconda is recommended as it has all the needed packages (i.e., numpy, jupyter notebook, matplotlib and many others), (but it is not as light as pure python). In case of using pure Python, installation of NumPy, SciPy, matplotlib, pandas, and jupyter notebook will be required. <b> Attention !!! </b>, when asked during the installation, check the box for  adding Python to the PATH. 
 <br> <br> 
 To check that installation was successful, in terminal (for Linux/MacOS) or PowerShell (Windows), type:
 
