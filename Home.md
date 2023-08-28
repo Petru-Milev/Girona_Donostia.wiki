@@ -5,6 +5,8 @@ This library allows to create a wide range of input files using a template file 
 
 To use this package, the user needs to create an input file (or modify one taken from the list of examples), and submit it to this package. How to use this package , creation of input files, and all the implemented functions, possibilities and formulas is discussed in the wiki pages presented in the next paragraph.  
 
+Functionality: Creation of input files, calculation of derivatives using central difference approximation, calculation of derivatives using generalized Romberg method, calculation of derivatives using polynomial fitting of the data and statistical tests for the obtained results.  
+
 Author: Petru Milev <br> 
 Email: petia.md36@gmail.com
 
