@@ -606,4 +606,124 @@ In rest, the example is identical to Example 1.
  
 </details> 
 
+<details> 
+<summary> <b> Example 7. Using the log keyword </summary>
 
+<details> 
+<summary> <b> Example 7 </b> </summary>
+
+```
+keywords: gen_e_field_direction(0, 0, 1, 0.0001, 10, 2, cartesian, log) update_old_chk(n-1) basis_set(origin) read_geom() new_kw
+
+
+***kw_e_field_calc***
+#P LC-BLYP
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=check density=current ChkBasis guess=(read) IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(Conver=11,MaxCycles=300) Integral(Grid=ultrafine,Acc2E=14)
+IOp(3/14=-6) polar cphf(grid=ultrafine)
+***kw_e_field_calc***
+
+***kw_basis_set***
+B N Li H 0=
+6-31+G(d)
+****
+***kw_basis_set***
+
+***start_gaussian_file***
+%nproc=8
+%mem=24Gb
+%oldchk=
+%chk=lib_bnnt-3_LC-BLYP.chk
+#P LC-BLYP/gen
+Symmetry(PG=C4v,SaveOrientation,axis=z)
+geom=nocrowd density=current IOp(9/75=2)
+GFINPUT IOP(6/7=3) IOp(6/80=1) IOp(3/59=10) IOp(99/18=-1)
+SCF(XQC,Conver=11,MaxCycles=300) Integral(Grid=ultrafine,Acc2E=14)
+IOp(3/33=5) polar cphf(grid=ultrafine)
+
+Performing LC-BLYP calculation and saving the results
+F=Z+1.dF
+dF=0.00005au
+
+0 2
+@/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Create_Input_Files/Example7/geometry.txt
+```
+
+</details>
+Input File: lib_bnnt-3_LC-BLYP.txt
+Output Files: Everything else in the folder 
+
+Running the file from terminal on the DIPC supercomputer:
+
+``` terminal## 
+$ module load Python 
+$ python "/dipc/pmilev/python/single_file_run.py" "create_input" "/dipc/pmilev/files/lib_bnnt-3_M062X_Example_7.txt"
+```
+
+In this example the electric field is ranging from -0.1024 to +0.1024 with a logarithmic scale. All values of the electric field are powers of 2. <br>
+Results from this calculation, can be used for Romberg differentiation procedure. 
+
+__gen_e_field_direction(0, 0, 1, 0.0001, 10, 2, cartesian, log)__ <br> 
+
+__0, 0, 1__ specifies the direction of electric field. The direction is Z. <br>
+__0.0001, 10, 2__ specifies how we vary the electric field. We start at value _0.0001_, and we will produce _10_ points, and the base is _2_.
+I.e, all the points will be 0.0001\*2\*\*(n), and n will be in range from (0 to 10). <br> 
+__cartesian__ specifies that the direction of electric field is given in cartesian coordinates. <br>
+__log__ specifies that we use a logarithmic space. <br> <br>
+
+The meaning of all other keywords can be consulted in _Example 1_, and the following examples. 
+
+
+</details> 
+
+<details> 
+<summary> <b> Example 8. Log space </b> </summary> 
+
+<details> 
+<summary> <b> Example 8 </b> </summary> 
+
+```
+keywords: gen_e_field_direction(0, 0, 1, 0.0001, 10, 2, cartesian, log) read_geom()
+automatically_update_kw
+
+***start_gaussian_file***
+%nproc=8
+%mem=24Gb
+%chk=lib_bnnt-3_LC-BLYP.chk
+#P cam-b3lyp/6-31g(d')
+nosymm gfinput pop=full polar=(dcshg,cubic) cphf=sg1grid
+
+Log Step Example
+
+0 2
+@/Users/petrumilev/Documents/projects_python/project_girona_donostia/Examples/Create_Input_Files/Example8/geometry.txt
+```
+
+</details>
+
+</details>
+
+Input File: lib_bnnt-3_LC-BLYP.txt
+Output Files: Everything else in the folder 
+
+Running the file from terminal on the DIPC supercomputer:
+
+``` terminal## 
+$ module load Python 
+$ python "/dipc/pmilev/python/single_file_run.py" "create_input" "/dipc/pmilev/files/lib_bnnt-3_M062X_Example_7.txt"
+```
+
+In this example the electric field is ranging from -0.1024 to +0.1024 with a logarithmic scale. All values of the electric field are powers of 2. <br>
+Results from this calculation, can be used for Romberg differentiation procedure. 
+
+__gen_e_field_direction(0, 0, 1, 0.0001, 10, 2, cartesian, log)__ <br> 
+
+__0, 0, 1__ specifies the direction of electric field. The direction is Z. <br>
+__0.0001, 10, 2__ specifies how we vary the electric field. We start at value _0.0001_, and we will produce _10_ points, and the base is _2_.
+I.e, all the points will be 0.0001\*2\*\*(n), and n will be in range from (0 to 10). <br> 
+__cartesian__ specifies that the direction of electric field is given in cartesian coordinates. <br>
+__log__ specifies that we use a logarithmic space. <br> <br>
+
+This Example is similar to Example 7. The meaning of all other keywords can be consulted in _Example 1_, and the following examples.
