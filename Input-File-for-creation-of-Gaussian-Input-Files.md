@@ -703,8 +703,6 @@ Log Step Example
 
 </details>
 
-</details>
-
 Input File: lib_bnnt-3_LC-BLYP.txt
 Output Files: Everything else in the folder 
 
@@ -727,3 +725,5 @@ __cartesian__ specifies that the direction of electric field is given in cartesi
 __log__ specifies that we use a logarithmic space. <br> <br>
 
 This Example is similar to Example 7. The meaning of all other keywords can be consulted in _Example 1_, and the following examples.
+
+</details>
