@@ -357,7 +357,7 @@ In Examples/Derivatives/Test_Derivatives are presented values for sin, cos, and 
 
 # Derivatives 
 
-So far, only derivatives computed by the central difference are implemented. 
+## Central difference derivatives 
 
 List of implemented derivatives is presented in the following table: 
 
@@ -372,7 +372,98 @@ h - is the difference between two points on the grid.
 step - distance between the points on our grid. Points on the grid, and the respective values of the function will be separated by the distance of step*h
 <br> 
 
-## Adding new formulas 
+## Romberg Procedure 
+
+Also, there is a possibility to calculate the derivative at point 0, using generalized romberg procedure. For this we need first to create input files having a logarithmic spacing of the values of energy. Then, the derivatives can be calculated. <br> <br>
+
+A romberg procedure can be requested by the following line in the input file: 
+
+```
+Romberg(Order=3,up=1,down=0,a=1.4,min_size_matrix=3)
+```
+
+<details> 
+<summary> <b> Options </b> </summary> 
+
+**Order** - order of the derivative. So far derivatives of order 1, 2, 3, and 4 are implemented. <br> 
+**up** - This shows the number of the column , values of which are to be used as the value of the function which we evaluate (i.e., the f(x) values). <br>
+**down** -  This shows the number of the column , values of which are to be used as the grid points(or stencil points). points - This shows number of points to be used in the evaluation of derivative. <br>
+**a** - parameter to be used by generalized romberg procedure. Default is 2. <br>
+**min_size_matrix** - When evaluating the romberg triangle, this will set the smallest size for a square where the stability region will be located. I.e., min_size_matrix=3, means that the size of the found stability region will be at least a matrix of size 3x3 or more. 
+</details>
+
+List of the implemented derivatives is presented in the following table:  
+
+|Order | Number of Points | Formulas| 
+|-------------|--------|----------|
+|1|3| $$f^{(1)}\approx\delta^{(1),k} = \frac{f(a^kh) - f(-a^kh)}{2a^{k}h}$$ |
+|2|3| $$f^{(2)}\approx\delta^{(2),k} = \frac{f(a^kh) + f(-a^kh) - 2f(0)}{(a^{k}h)^2}$$|
+|3|5| $$f^{(3)}\approx\delta^{(3),k} = 3\frac{-f(a^{k+1}h) + af(-a^kh)-af(a^kh) + f(a^{k+1}h)}{a(a^2-1)(a^kh)^3}$$
+|4|5| $$f^{(4)}\approx\delta^{(4),k} = 12\frac{f(-a^{k+1}h)-a^2f(-a^kh)+2(a^2-1)f(0)-a^2f(a^kh)+f(a^{k+1}h)}{a^2(a^2-1)(a^kh)^4}$$|
+
+The value of derivative is improved using the following iterative formula: <br>
+
+$$P^{p,k} = \frac{a^{2p}P^{p-1,k} - P^{p-1,k+1}}{a^{2p}-1}$$
+
+Where $f^i$ is derivative of order $i$, $h$ is the step, $k$ is related to the distance of the initial point from $x=0$, $p$ is the number of the romberg iteration, $P^{0,k}$ is described by the equations above. <br> 
+
+After the romberg triangle is created, the algorithm is finding the square having the smallest difference between values, and is displaying the average as the value of derivative. <br> 
+
+<b> Example 5 <b>  is presenting an example of using Romberg procedure. <br>
+
+
+<b> Bibliography </b> <br>
+A generalized Romberg differentiation procedure for calculation of hyperpolarizabilities. THEOCHEM 847, 39–46. (2007) <br> 
+doi: https://doi.org/10.1016/j.theochem.2007.08.028
+
+## Curve fit
+
+Also, there is a possibility to evaluate the derivatives by fitting experimental data to a polynomial of order n, and obtaining the derivatives by derivating the resulting polynomial. <br> 
+
+A curve fit can be requested by the following line in the input file: 
+
+```
+Curve_Fit(Order=4,up=4,down=3)
+```
+
+<details> 
+<summary> <b> Options </b> </summary> 
+
+**Order** - order of the derivative. So far derivatives of order 2, 3, 4, 5, 6 are implemented. <br> 
+**up** - This shows the number of the column , values of which are to be used as the value of the function which we evaluate (i.e., the f(x) values). <br>
+**down** -  This shows the number of the column , values of which are to be used as the grid points(or stencil points). points - This shows number of points to be used in the evaluation of derivative.
+
+</details>
+
+The coefficients of the fitted curve as well as of the first four derivatives are presented in the log file. <br> 
+
+<b> Example 6 </b> is showing an example of using curve fit to get the values of the derivative. 
+
+# Statistics test
+
+Statistical test allows to compare statistically values in two columns. For example, this can be done to compare numerical values with analytical values. <br> 
+
+A statistical test can be requested by the following line in the input file: 
+
+```
+Statistics_test(column1=6,column2=8)
+```
+
+Where **column1** is column with analytical (true) values, and **column2** is with numerical values. <br> <br> 
+
+<b> Results are present in the log file </b> 
+
+The following statistical tests are implemented: 
+
+|Short name| Full name | Formula | 
+|----------|-----------|---------|
+|MAE||$$MAE=\frac{\Sigma^n_{i=1} \lvert{True_i - Prediction_i}\rvert}{n}$$|
+|MAPE|Mean absolute percentage error |$$MAPE = \frac{1}{n}\Sigma^n_{i=1}\lvert{\frac{True_i-Prediction_i}{True_i}}\rvert$$|
+|RMSE|||
+|MAX|||
+
+
+# Adding new formulas 
 
 New formulas/point numbers can be added by request by writing to author, or the code can be changed manually. To add more computing points, we need to find one of the following functions in the ```functions for library.py```
 
