@@ -412,6 +412,55 @@ After the romberg triangle is created, the algorithm is finding the square havin
 <b> Example 5 <b>  is presenting an example of using Romberg procedure. <br>
 
 
+## Making Profiles using Romberg procedure 
+
+Having a set of x values, and a set of f(x) values, we can generate profiles of derivatives: $f^{(1)}(x)$,
+$f^{(2)}(x)$,  $f^{(3)}(x)$, and $f^{(4)}(x)$ <br> <br> 
+
+So far, this can only be done from using by using a specific function from the library. <br> 
+
+<details> <summary> Example </summary>
+
+```python
+import girona_donostia as gd 
+import numpy as np 
+import matplotlib.pyplot as plt
+
+x = [i for i in range(1000)]
+y = [2*i**2 + i + 3 for i in x]
+
+first_derivative = gd.make_profiles_romberg_procedure(x, y, order = 1, a = 2, min_size_matrix = 2, nr_elements = 6)
+#Data is saved in a list of tuples, where the first element is the field value and the second element is the derivative
+#[(x1, y1), (x2, y2), ...]
+x = np.array(i[0] for i in first_derivative)
+y = np.array(i[1] for i in first_derivative)
+
+plt.plot(x, y) 
+
+```
+
+
+</details>
+
+Where: <br> 
+<b> x, y </b> - The derivative of y with respect to x is to be done  <br>
+<b> order </b> - Order of the derivative  <br>
+<b> a </b> - Coefficient in the generalized romberg procedure. For this calculation keep this one equal to 2. <br>
+<b> min_size_matrix </b> - When evaluating Romberg triangle, and looking for the stability region. The minimum rectangular will be of the size of min_size_matrix  <br> 
+<b> nr_elements </b> - This is the number of Romberg iterations. I.e., it will use the nr_elements values from left and right from the value where the point is calculated. So, for this calculation, you would need at least 2*2**(nr_elements), of elements to start making the profile. So, to have reasonably accurate profiles, you might need 500-600 files, and then you can set the nr_elements to be equal 6-7. The bigger is the nr_elements, the more romberg iterations there are, the more precise will be the final values of the derivatives. <br>
+
+```python
+gd.make_profiles_romberg_procedure( ... )
+```
+
+Will return the data in the following format 
+
+```python
+[(x1, der_1), (x2, der_2), ..., (xn, der_n)]
+```
+
+Where der_n is the derivative of the specified order. 
+
 <b> Bibliography </b> <br>
 A generalized Romberg differentiation procedure for calculation of hyperpolarizabilities. THEOCHEM 847, 39–46. (2007) <br> 
 doi: https://doi.org/10.1016/j.theochem.2007.08.028
