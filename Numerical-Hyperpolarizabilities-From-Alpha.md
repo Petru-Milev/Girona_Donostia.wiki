@@ -6,11 +6,38 @@ This module contains functions for extracting and calculating hyperpolarizabilit
 <b>get_beta_quantities_from_beta_gaussian</b> 
 Are the main functions which can be used to both extract beta and get beta quantities. Check those in the first place. 
 
+From ORCA it can generate files to compute alpha at different fields, and then use this output files to get numerical beta values. 
+From Gaussian, it can extract beta from an .log file and it can can calculate beta values reported in this paper, https://doi.org/10.1021/jp107165k. 
+
+To install the library please check [Installing of Python and Running the Code](https://github.com/Petru-Milev/Girona_Donostia/wiki/Installing-of-Python-and-Usage-of-the-Code), and especially the chapter "Running from Python"
+
+The version of the library should be >=0.1.15. 
+
+Then to use the library just do the following: 
+
+```python
+import girona_donostia as gd
+```
+
+And then just use the needed functions. For example:
+
+```python
+gd.generate_input_files('path/to/template.inp', '/path/to/output', 5, 0.0005, 'central_diff')
+
+alpha_tensor, diagonalized_tensor, P = gd.extract_polarizability_tensor(path/to/file.out) 
+
+```
+
 Below are the descriptions of the functions available in this module:
 
-From ORCA it can generate files to compute alpha at different fields, 
+
+
 
 ## Functions
+
+<b>get_beta_quantities_from_alpha_orca</b> <br>
+<b>get_beta_quantities_from_beta_gaussian</b> <br>
+Are the main functions which can be used to both extract beta and get beta quantities. Those might be the most useful. 
 
 <details>
 <summary> <b> generate_input_files(file_name, path_output, points, h, derivative_type) </b> </summary>
@@ -199,3 +226,13 @@ get_beta_quantities_from_beta_gaussian('/path/to/gaussian/output/file', '/path/t
 | 7     | ZYY       | YYZ         |
 | 8     | ZZZ       | ZZZ         |
 | 9     | XYZ       | YXZ         |
+
+This table can be used to check that data is extracted correctly + to compare beta values calculted with this program to ones obtained by Gaussian. 
+
+## Examples 
+
+In the Examples/Numerical_Hyperpolarizabilities/* 
+
+You can find three examples of calculations. For HCl, phenol, and piridine. There are present both input and output orca files, and gaussian output files. Those can be used to test the functions presented in this paragraph. 
+
+The formulas were testes by checking numerical beta values with analytical beta values obtained by Gaussian, and beta quantities were checked by using Nachsos library. 
