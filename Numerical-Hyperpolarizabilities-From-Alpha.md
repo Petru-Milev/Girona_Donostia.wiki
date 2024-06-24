@@ -40,7 +40,7 @@ Below are the descriptions of the functions available in this module:
 Are the main functions which can be used to both extract beta and get beta quantities. Those might be the most useful. 
 
 <details>
-<summary> <b> generate_input_files(file_name, path_output, points, h, derivative_type) </b> </summary>
+<summary> <b> generate_input_files(file_name, path_output=None, derivative_type='romberg', points=6, h=0.0005) </b> </summary>
 Generates input files for calculating hyperpolarizabilities using different derivative types.
 
 **Inputs:**
