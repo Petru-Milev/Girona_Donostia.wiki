@@ -23,3 +23,7 @@ This package allows to generate input files to submit them to Gaussian. There is
 ## [Processing of Data and Calculation of Derivatives](https://github.com/Petru-Milev/Girona_Donostia/wiki/Calculation-of-Derivatives)
 
 This package allows to extract NLOP data from a list of all .fchk files in a folder. Also, it allows to read a .csv files, and to computer numerical derivatives from the extracted data or from .csv files. Different order and type of derivative calculation are implemented. The reader is invited to read the respective wiki page. 
+
+## [Numerical Hyperpolarizabilities From Alpha](https://github.com/Petru-Milev/Girona_Donostia/wiki/Numerical-Hyperpolarizabilities-From-Alpha)
+
+This page is describing how to calculate numerical hyperpolarizabilities from analytical alpha obtained by ORCA. It allows calculation of some quantities assosiated with hyperpolarizability, https://doi.org/10.1021/jp107165k. This package also allows for input files creation for that kind of calculations, and it allows extracting beta from Gaussian output files as well. 
